@@ -16,18 +16,18 @@ const RATE_MAX = 5;              // 같은 IP 에서 1분에 최대 5건
 const hits = new Map();          // IP → [시각...]  (isolate 하나 안에서만 세는 간이 제한)
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === '/api/notify') {
       if (request.method !== 'POST') return json({ error: 'POST 만 받습니다.' }, 405);
-      return notify(request, env);
+      return notify(request, env, ctx);
     }
     if (url.pathname.startsWith('/api/')) return json({ error: '없는 주소입니다.' }, 404);
     return env.ASSETS.fetch(request);
   },
 };
 
-async function notify(request, env) {
+async function notify(request, env, ctx) {
   const text = await request.text();
   if (text.length > MAX_BODY) return json({ error: '내용이 너무 깁니다.' }, 413);
   let p;
@@ -75,6 +75,7 @@ async function notify(request, env) {
     }
   }
   if (errors.length) console.error('notify 발송 실패', errors);
+  if (sent && ctx) ctx.waitUntil(forwardLead(request, env, p, title));
   // 한 곳이라도 받았으면 성공. 전부 실패해야 화면이 EmailJS 로 다시 보낸다 (중복 메일 방지).
   return sent ? json({ ok: true }) : json({ error: '메일 발송에 실패했습니다.' }, 502);
 }
@@ -136,4 +137,27 @@ function buildMime({ from, fromName, to, replyTo, subject, html }) {
     'Content-Transfer-Encoding: base64',
   ].filter(Boolean);
   return headers.join('\r\n') + '\r\n\r\n' + b64utf8(html).replace(/.{1,76}/g, '$&\r\n');
+}
+
+/* 마케팅 에이전트(marketagent.co.kr)에 문의 1건을 알린다. 광고비 대비 성과를 판단하는 근거가 된다.
+   이름·연락처는 보내지 않고 어느 광고·키워드로 들어왔는지만 보낸다. 실패해도 고객 접수에는 영향이 없다. */
+async function forwardLead(request, env, p, title) {
+  if (!env.LEAD_API_URL || !env.LEAD_TOKEN) return;
+  const t = p && typeof p.track === 'object' && p.track ? p.track : {};
+  const ua = request.headers.get('User-Agent') || '';
+  const kind = /빠른/.test(title) ? 'quick' : /문의/.test(title) ? 'contact' : 'quote';
+  try {
+    const res = await fetch(env.LEAD_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Lead-Token': env.LEAD_TOKEN },
+      body: JSON.stringify({
+        source: 'mytruck', kind,
+        keyword: str(t.keyword, 100), keywordId: str(t.keywordId, 50), query: str(t.query, 100),
+        media: str(t.media, 60), path: str(t.path, 200), device: /Mobi|Android|iPhone/i.test(ua) ? 'M' : 'P',
+      }),
+    });
+    if (!res.ok) console.error('문의 알림(마케팅 에이전트) 실패', res.status);
+  } catch (e) {
+    console.error('문의 알림(마케팅 에이전트) 연결 실패', e && e.message ? e.message : e);
+  }
 }

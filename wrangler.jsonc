@@ -39,7 +39,9 @@
   "vars": {
     "MAIL_FROM": "noti@mytruck.kr",
     "MAIL_FROM_NAME": "Mytruck 홈페이지",
-    "NOTIFY_TO": "jdgp@jdgp.co.kr"
+    "NOTIFY_TO": "jdgp@jdgp.co.kr",
+    // 문의가 들어오면 마케팅 에이전트에 알린다. 토큰은 `wrangler secret put LEAD_TOKEN` 으로 넣는다(저장소에 두지 않음).
+    "LEAD_API_URL": "https://www.marketagent.co.kr/api/public/leads"
   },
 
   "observability": {

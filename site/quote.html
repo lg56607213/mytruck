@@ -303,6 +303,19 @@
       <p>원하는 차량과 조건을 선택하시면<br>맞춤 견적서를 <strong>이메일</strong>로 보내드립니다</p>
     </div>
 
+
+    <!-- 빠른 상담: 6단계 견적이 부담스러운 분(특히 모바일)을 위한 짧은 길 -->
+    <div id="quickConsult" style="margin:0 0 20px;padding:16px;border:2px solid #1d4ed8;border-radius:12px;background:#eff6ff">
+      <p style="margin:0 0 4px;font-weight:800;font-size:16px;color:#111827">바쁘시면 30초 빠른 상담</p>
+      <p style="margin:0 0 10px;font-size:13px;line-height:1.5;color:#374151">이름과 연락처만 남기시면 담당자가 조건에 맞춰 연락드립니다. 구조변경 · 특장차(탑차 · 윙바디 · 냉동탑) 리스도 상담합니다.</p>
+      <form id="qqForm" novalidate style="display:flex;flex-wrap:wrap;gap:8px">
+        <input id="qq-name" type="text" placeholder="이름 / 상호" autocomplete="name" style="flex:1 1 120px;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px">
+        <input id="qq-phone" type="tel" inputmode="numeric" placeholder="연락처 (010-0000-0000)" autocomplete="tel" style="flex:1 1 170px;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px">
+        <button type="submit" style="flex:1 1 100%;padding:13px;border:0;border-radius:8px;background:#1d4ed8;color:#fff;font-weight:800;font-size:15px;cursor:pointer">빠른 상담 신청</button>
+      </form>
+      <a href="tel:02-6925-0516" style="display:block;margin-top:8px;text-align:center;padding:11px;border:1px solid #1d4ed8;border-radius:8px;color:#1d4ed8;font-weight:700;text-decoration:none">바로 전화 상담 02-6925-0516</a>
+      <p style="margin:8px 0 0;font-size:12px;color:#6b7280">자세한 견적서를 이메일로 받으시려면 아래 6단계 견적을 이용해 주세요.</p>
+    </div>
     <!-- PROGRESS -->
     <div class="progress" id="prog">
       <div class="ps"><div class="pd act" id="pd1">1</div><div class="pl" id="pl1"></div><div class="plb act" id="plb1">상품구분</div></div>
@@ -1616,6 +1629,49 @@ if (window.wcs) {
   wcs.inflow("mytruck.kr");
   wcs_do();
 }
+</script>
+
+<script>
+/* 빠른 상담 — 홈 빠른상담과 같은 방식(mtSaveLead + mtSendMail, 네이버 전환 보고) */
+(function () {
+  var form = document.getElementById('qqForm');
+  if (!form) return;
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var name  = document.getElementById('qq-name').value.trim();
+    var phone = document.getElementById('qq-phone').value.trim();
+    if (!name)  { showToast('이름을 입력해 주세요.'); return; }
+    if (phone.replace(/\D/g, '').length < 10) { showToast('연락처를 정확히 입력해 주세요.'); return; }
+    var detail =
+      '── 빠른 상담신청 ──\n' +
+      '이름       : ' + name + '\n' +
+      '연락처     : ' + phone + '\n' +
+      '유입경로   : ' + mtSourceLabel() + '\n' +
+      '신청위치   : 견적 페이지 빠른상담';
+    var loading = document.getElementById('loading');
+    if (loading) loading.classList.add('show');
+    try {
+      mtSaveLead({ form: 'quick', name: name, phone: phone, category: '빠른상담' });
+      await mtSendMail({
+        customer_name:  name,
+        customer_email: '-',
+        customer_phone: phone,
+        car_full:       '빠른 상담신청 (견적 페이지)',
+        lead_source:    mtSourceLabel(),
+        quote_detail:   detail,
+        message:        detail,
+        contact:        phone
+      });
+      form.reset();
+      mtConversion(0);   // 네이버 전환 — 빠른 상담신청 완료
+      showToast('접수되었습니다. 확인 후 연락드리겠습니다.');
+    } catch (err) {
+      showToast('전송에 실패했습니다. 02-6925-0516 으로 연락 주세요.');
+    } finally {
+      if (loading) loading.classList.remove('show');
+    }
+  });
+})();
 </script>
 </body>
 </html>

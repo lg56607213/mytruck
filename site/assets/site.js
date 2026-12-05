@@ -51,7 +51,9 @@ function showToast(msg, ok) {
      https://www.mytruck.kr/quote?src=tiktok&utm_campaign=7월할인
    주소에 붙은 값을 저장해 두었다가 견적·문의 메일에 함께 보냅니다.
    ================================================ */
-var MT_TRACK_KEYS = ['src', 'ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+var MT_TRACK_KEYS = ['src', 'ref', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term',
+  // 네이버 검색광고 자동 추적 URL 값 — 어느 키워드로 들어와 문의했는지 마케팅 에이전트가 판단한다
+  'n_media', 'n_query', 'n_rank', 'n_keyword', 'n_keyword_id', 'n_campaign_type'];
 var MT_STORE = 'mt_src';
 
 /* 한국시간 YYYY-MM-DD HH:mm */
@@ -185,6 +187,7 @@ var MT_EMAILJS = { service: 'service_1tfrm9f', template: 'template_tiosvos' };
 async function mtSendMail(params) {
   var hp = document.getElementById('mt-hp');
   var body = Object.assign({}, params, hp && hp.value ? { website: hp.value } : {});
+  body.track = mtLeadTrack();
   try {
     var res = await fetch('/api/notify', {
       method: 'POST',
@@ -197,6 +200,19 @@ async function mtSendMail(params) {
   if (typeof emailjs === 'undefined') throw new Error('메일 전송 실패');
   await emailjs.send(MT_EMAILJS.service, MT_EMAILJS.template, params);
   return 'emailjs';
+}
+
+/* 마케팅 에이전트(광고 성과 판단)에 넘길 광고 유입 값. 개인정보는 넣지 않는다. */
+function mtLeadTrack() {
+  var s = {};
+  try { s = mtCapture() || {}; } catch (e) {}
+  return {
+    keyword:   s.n_keyword || '',
+    keywordId: s.n_keyword_id || '',
+    query:     s.n_query || '',
+    media:     s.n_media || (s.napm ? 'naver_ad' : (s.utm_source || s.src || s._ext || '')),
+    path:      location.pathname
+  };
 }
 
 function mtSaveLead(payload) {
