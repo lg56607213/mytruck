@@ -20,3 +20,7 @@ node_modules/
 # wrangler dev · 브라우저 테스트 임시 파일
 .wrangler/
 .playwright-mcp/
+
+# Impeccable 엔진(플랫폼별 바이너리): 처음 쓸 때 내려받으므로 저장소에 넣지 않음
+.claude/skills/impeccable/scripts/bin/
+.impeccable/
