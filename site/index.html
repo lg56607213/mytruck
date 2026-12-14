@@ -6,56 +6,34 @@
 <title>Mytruck | 화물차 리스 · 할부 · 특장 구조변경 원스톱</title>
 <meta name="naver-site-verification" content="ba15a35a7137718109d8a6f28fefdc6672f54ff2">
 <meta name="description" content="화물차 리스 · 할부 · 렌트를 같은 조건으로 비교하고, 특장비 리스 포함 · 원상복구 없는 반납 · 구조변경 등록 · 래핑까지 한 창구에서 진행합니다. 포터 · 봉고부터 특장차까지 Mytruck.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/home.css">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-<style>
-  /* 상품 카드 — 홈에서는 요약만 */
-  .prod { display: block; position: relative; overflow: hidden; }
-  .prod .tag {
-    display: inline-block; padding: 4px 11px; border-radius: 100px;
-    background: #F1EAD6; color: #8A6714; font-size: 11.5px; font-weight: 800; margin-bottom: 13px;
-  }
-  .prod h3 { font-size: 19px; }
-  .prod .key {
-    margin-top: 16px; padding-top: 14px; border-top: 1px dashed #E5E8EE;
-    font-size: 13px; color: #0A1628; font-weight: 700;
-  }
-  .prod .key span { color: #8A94A6; font-weight: 500; }
-
-  /* 정비 배너 */
-  .mnt-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
-  @media (max-width: 860px) { .mnt-grid { grid-template-columns: 1fr; gap: 30px; } }
-  .mnt-grid h2 { font-size: 27px; font-weight: 800; line-height: 1.35; margin-bottom: 16px; word-break: keep-all; }
-  .mnt-grid h2 em { color: #C9A84C; font-style: normal; }
-  .mnt-grid > div > p { font-size: 15px; color: #A9B4C6; line-height: 1.85; margin-bottom: 24px; word-break: keep-all; }
-  .mnt-list { display: grid; gap: 10px; }
-  .mnt-item {
-    display: flex; gap: 13px; align-items: flex-start;
-    background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.09);
-    border-radius: 11px; padding: 15px 17px;
-  }
-  .mnt-item .ck { color: #C9A84C; font-weight: 800; flex-shrink: 0; }
-  .mnt-item b { display: block; font-size: 14.5px; color: #fff; margin-bottom: 3px; }
-  .mnt-item span { font-size: 13px; color: #8A97AB; line-height: 1.7; word-break: keep-all; }
-  @media (max-width: 600px) { .mnt-grid h2 { font-size: 22px; } }
-
-  /* 절차 */
-  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  @media (max-width: 860px) { .flow { grid-template-columns: repeat(2, 1fr); } }
-  .flow-item {
-    background: #fff; border: 1px solid #E5E8EE; border-radius: 14px;
-    padding: 24px 20px;
-  }
-  .flow-item .no {
-    width: 32px; height: 32px; border-radius: 9px; background: #C9A84C; color: #0A1628;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 800; margin-bottom: 14px;
-  }
-  .flow-item h3 { font-size: 15.5px; font-weight: 800; color: #0A1628; margin-bottom: 7px; }
-  .flow-item p { font-size: 13px; color: #6B7280; line-height: 1.7; word-break: keep-all; }
-</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "특장비를 정말 리스료에 넣을 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "금융사마다 기준이 달라 모든 경우에 되는 것은 아닙니다. 특장 심사 경험이 있는 금융사를 골라 사양과 금액 구성을 미리 설명하고 협의합니다. 견적 단계에서 포함 가능 여부와 조건을 함께 안내드립니다."}},
+    {"@type": "Question", "name": "원상복구 없이 반납한다는 건 어떤 뜻인가요?", "acceptedAnswer": {"@type": "Answer", "text": "운용리스 만기에 차를 돌려줄 때, 올린 탑이나 장착물을 떼어내지 않고 그 상태 그대로 반납하는 조건입니다. 반납 조건은 출고 후 바꾸기 어려워 계약 전에 금융사와 확인하고, 조건이 맞는 금융사로 진행합니다."}},
+    {"@type": "Question", "name": "운용리스와 금융리스는 무엇이 다른가요?", "acceptedAnswer": {"@type": "Answer", "text": "운용리스는 차량이 자산으로 잡히지 않고 리스료 전액을 비용 처리하며, 만기에 반납 · 연장 · 인수를 고릅니다. 금융리스는 차량을 자산으로 등록해 감가상각과 이자비용을 처리하고, 만기에 소유권이 넘어옵니다."}},
+    {"@type": "Question", "name": "신용점수가 낮아도 화물차 리스가 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "저신용자 상품은 운전면허증만 있으면 신청하실 수 있습니다. 연체 중, 신용불량, 개인회생인 분도 상담받으실 수 있습니다."}},
+    {"@type": "Question", "name": "상담이나 대행에 별도 비용이 드나요?", "acceptedAnswer": {"@type": "Answer", "text": "견적 · 상담 · 금융사 협의 · 구조변경 진행 안내에는 별도 수수료를 받지 않습니다. 특장 제작비, 구조변경 검사 수수료, 래핑 비용처럼 실제로 발생하는 비용은 견적에 항목별로 적어 드립니다."}}
+  ]
+}
+</script>
 </head>
 <body class="has-bar">
+
+<div class="topline">
+  <div class="wrap">
+    <span><b>(주)제이디엔드</b> 운영</span>
+    <span class="tl-hide">견적 · 상담 수수료 0원</span>
+    <span class="tl-hide">영업일 1일 이내 견적서 발송</span>
+    <a class="tl-r" href="tel:0269250516">전화 상담 02-6925-0516</a>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap hd">
@@ -98,73 +76,60 @@
   </div>
 </div>
 
-<!-- ===== 히어로 슬라이더 ===== -->
-<section class="hero-slider" aria-label="주요 안내">
-  <div class="hero-track" id="heroTrack">
-
-
-    <div class="hero-slide">
-      <div class="wrap inner">
-        <span class="tagline">특장 · 구조변경 원스톱</span>
-        <h2>견적만 전하는 중개가 아닙니다<br><em>특장부터 반납 조건까지</em></h2>
-        <p>장착비를 리스료에 넣는 협의, 원상복구 없는 반납 조건, 구조변경 승인 · 등록, 래핑까지. 장착업체와 금융사 사이를 Mytruck 이 한 창구로 이어 드립니다.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="special.html">특장 원스톱 보기</a></div>
+<!-- ===== 히어로 + 빠른 견적 ===== -->
+<section class="hx">
+  <div class="wrap hx-in">
+    <div>
+      <h1>화물차 리스 · 할부,<br>특장까지 <em>한 창구에서</em></h1>
+      <p class="hx-sub">포터 · 봉고부터 탑차 · 냉동탑까지. 장착비 리스 포함과 원상복구 없는 반납 조건을 계약 전에 맞춰 드립니다.</p>
+      <div class="hx-cta">
+        <a class="p" href="#picker">차량 보러 가기</a>
+        <a class="s" href="tel:0269250516">전화 상담 02-6925-0516</a>
       </div>
     </div>
 
-    <div class="hero-slide">
-      <div class="wrap inner">
-        <span class="tagline">포터 · 봉고부터 특장차까지</span>
-        <h2>화물차 리스와 할부,<br><em>조건부터 비교</em>하고 결정하세요</h2>
-        <p>운용리스 · 금융리스 · 할부를 같은 조건으로 나란히 계산해 드립니다. 차량과 조건만 고르시면 영업일 1일 이내에 견적서를 보내드립니다.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="#picker">내 차 골라보기</a></div>
+    <form class="qf" id="qf" onsubmit="return false">
+      <div class="qf-h"><b>빠른 견적</b><span>필요한 것만 고르세요</span></div>
+      <div class="seg three" role="group" aria-label="상품 구분" id="qfPc">
+        <button type="button" data-v="general" aria-pressed="true">일반 상품</button>
+        <button type="button" data-v="low" aria-pressed="false">저신용자</button>
+        <button type="button" data-v="struct" aria-pressed="false">구조변경</button>
       </div>
-    </div>
-
-    <div class="hero-slide">
-      <div class="wrap inner">
-        <span class="tagline">Maintenance</span>
-        <h2>정비비까지<br><em>월 납입금 하나로</em></h2>
-        <p>화물차는 주행거리가 길어 소모품 교체 주기가 빠릅니다. 엔진오일부터 타이어까지 정해진 범위의 정비를 월 납입금에 포함할 수 있습니다.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="products.html#maintenance">정비포함 상품 보기</a></div>
-      </div>
-    </div>
-
-    <div class="hero-slide">
-      <div class="wrap inner">
-        <span class="tagline">중고 화물차 리스</span>
-        <h2>출고 대기 없이<br><em>바로 운행</em>하고 싶다면</h2>
-        <p>중고 화물차도 리스로 진행하실 수 있습니다. 원하시는 차종과 필요 시기를 남겨주시면 차량을 확인해 견적을 보내드립니다.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="quote.html">중고차 견적 요청</a></div>
-      </div>
-    </div>
-
-    <!-- 신규 상품 안내 : 구조변경 상품 + 저신용자 상품 (팝업과 같은 내용) -->
-    <div class="hero-slide hero-duo">
-      <div class="wrap inner">
-        <span class="tagline">Mytruck 신규 상품 안내</span>
-        <div class="duo-grid">
-          <a class="duo-card" href="quote.html?pc=struct">
-            <span class="duo-badge">구조변경 · 용도변경</span>
-            <h2>구조변경 비용 <br><em>리스료에 포함</em></h2>
-            <p>원상복구 없이 반납하는 상품 상담 가능</p>
-            <span class="duo-link">상담 · 견적 요청 &rarr;</span>
-          </a>
-          <a class="duo-card" href="quote.html?pc=low">
-            <span class="duo-badge open">저신용자 상품 OPEN</span>
-            <h2>면허증만 있으면 <br><em>가능합니다</em></h2>
-            <p>연체중 · 신불자 · 개인회생 가능</p>
-            <span class="duo-link">상담 · 견적 요청 &rarr;</span>
-          </a>
+      <div class="qf-row">
+        <div><label for="qfProd">상품 종류</label>
+          <select id="qfProd">
+            <option value="운용리스">운용리스</option>
+            <option value="금융리스">금융리스</option>
+            <option value="할부">할부</option>
+            <option value="렌트(구독형)">렌트(구독형)</option>
+            <option value="">아직 모름</option>
+          </select>
+        </div>
+        <div><label for="qfTerm">계약 기간</label>
+          <select id="qfTerm">
+            <option value="">미정</option>
+            <option>24개월</option>
+            <option>36개월</option>
+            <option selected>48개월</option>
+            <option>60개월</option>
+          </select>
         </div>
       </div>
-    </div>
-
+      <div><label for="qfModel">차종</label><select id="qfModel"></select></div>
+      <div class="qf-car empty" id="qfCar" aria-live="polite">차종을 고르면 사진과 시작 가격이 나옵니다.</div>
+      <button type="button" class="qf-go" id="qfGo">이 조건으로 견적 요청</button>
+      <p class="qf-note">다음 화면에서 트림 · 외주옵션 · 선납금을 마저 고릅니다.</p>
+    </form>
   </div>
-  <div class="hero-nav">
-    <button type="button" id="heroPrev" aria-label="이전">‹</button>
-    <span class="count"><b id="heroNow">1</b> / 5</span>
-    <button type="button" id="heroNext" aria-label="다음">›</button>
+</section>
+
+<!-- ===== 신뢰 지표 ===== -->
+<section class="proof" aria-label="Mytruck 한눈에">
+  <div class="wrap proof-in">
+    <div class="proof-item"><b id="pfModels">0<small>종</small></b><span>견적 가능한 화물차 · 특장 사양</span></div>
+    <div class="proof-item"><b id="pfTrims">0<small>개</small></b><span>제조사 가격표 기준 트림</span></div>
+    <div class="proof-item"><b>0<small>원</small></b><span>견적 · 상담 · 금융사 협의 수수료</span></div>
+    <div class="proof-item"><b>1<small>영업일</small></b><span>안에 견적서 발송</span></div>
   </div>
 </section>
 
@@ -179,8 +144,34 @@
   </div>
 </section>
 
+<!-- ===== 신규 상품 ===== -->
+<section class="hsec" id="new" style="scroll-margin-top:64px;padding-bottom:8px">
+  <div class="wrap">
+    <div class="hhead rv">
+      <h2>Mytruck 에만 있는 화물차 상품</h2>
+      <p>다른 곳에서 어렵다고 들은 조건도 먼저 상담해 보세요.</p>
+    </div>
+    <div class="newp rv">
+      <a class="a1" href="quote.html?pc=struct">
+        <span class="tg">구조변경 · 용도변경</span>
+        <h3>구조변경 비용,<br><em>리스료에 포함</em></h3>
+        <p>탑 · 윙바디 · 냉동탑 장착비를 리스에 묶고, 반납 때 원상복구 없는 조건으로 진행합니다.</p>
+        <span class="go">구조변경 상품 견적 요청 →</span>
+        <img src="assets/cars/%ED%8F%AC%ED%84%B0II_%ED%8C%8C%EC%9B%8C%EA%B2%8C%EC%9D%B4%ED%8A%B8/photo.png" alt="" loading="lazy">
+      </a>
+      <a class="a2" href="quote.html?pc=low">
+        <span class="tg">저신용자 상품</span>
+        <h3>면허증만 있으면<br><em>신청할 수 있습니다</em></h3>
+        <p>연체 중 · 신용불량 · 개인회생인 분도 화물차 리스 상담이 가능합니다.</p>
+        <span class="go">저신용자 상품 견적 요청 →</span>
+        <img src="assets/cars/%ED%8F%AC%ED%84%B0II_%EC%B9%B4%EA%B3%A0_2WD/photo.png" alt="" loading="lazy">
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ===== 내 차 선택하기 ===== -->
-<section class="picker" id="picker">
+<section class="picker" id="picker" style="scroll-margin-top:64px">
   <div class="wrap">
 
     <div class="picker-head">
@@ -192,13 +183,26 @@
     </div>
 
     <div class="tabs" id="carTabs" role="tablist"></div>
-    <div class="brands" id="carBrands"></div>
+    <div class="pk-tools">
+      <div class="brands" id="carBrands"></div>
+      <span class="div" aria-hidden="true"></span>
+      <div class="bands" id="carBands" role="group" aria-label="차량가"></div>
+      <select id="carSort" aria-label="정렬">
+        <option value="rec">추천순</option>
+        <option value="low">낮은 가격순</option>
+        <option value="high">높은 가격순</option>
+      </select>
+    </div>
 
+    <p class="car-count" id="carCount"></p>
     <div class="car-grid" id="carGrid"></div>
     <div class="car-more" id="carMore" style="display:none">
       <button type="button" id="carMoreBtn">차량 더보기</button>
     </div>
 
+    <p style="margin-top:22px;text-align:center;font-size:13px;color:#6B7280;line-height:1.7">
+      중고 화물차는 견적요청 화면에서 제조사 대신 <b style="color:#374151">중고</b>를 고르고 차종을 적어 주세요.
+    </p>
   </div>
 </section>
 
@@ -210,8 +214,8 @@
       <p>통화로 물어보고 싶으신 분만 남겨주세요. <b>남겨주신 분께만</b> 연락드립니다.</p>
     </div>
     <form class="quick-form" id="quickForm" novalidate>
-      <input type="text" id="q-name" placeholder="이름" autocomplete="name" required>
-      <input type="tel" id="q-phone" placeholder="연락처" inputmode="numeric" autocomplete="tel" required
+      <input type="text" id="q-name" placeholder="이름" autocomplete="name" required aria-label="이름">
+      <input type="tel" id="q-phone" placeholder="연락처" inputmode="numeric" autocomplete="tel" required aria-label="연락처"
              oninput="fmtPhone(this)">
       <input type="text" id="mt-hp" tabindex="-1" autocomplete="off"
              style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
@@ -220,174 +224,141 @@
   </div>
 </section>
 
-<!-- ===== 상품 ===== -->
-<section class="sec">
+<!-- ===== 상품 비교 ===== -->
+<section class="hsec" id="compare" style="scroll-margin-top:64px">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Products</p>
-      <h2>어떤 방식이 맞을까요</h2>
-      <p>소유 형태와 회계 처리 방식이 다릅니다. 상황에 맞는 쪽을 함께 찾아 드립니다.</p>
+    <div class="hhead rv">
+      <h2>운용리스 · 금융리스 · 할부, 무엇이 다를까요</h2>
+      <p>가장 큰 차이는 차량 명의를 누가 갖는가와 비용을 어떻게 처리하는가입니다.</p>
     </div>
-    <div class="grid g4">
-      <a class="card prod" href="products.html#operating">
-        <span class="tag">경비처리 유리</span>
-        <h3>운용리스</h3>
-        <p>차량 소유권은 리스사에 있고, 매달 납입하는 리스료 전액을 비용으로 처리할 수 있습니다.</p>
-        <div class="key">부채비율 영향 없음 <span>· 자산 미계상</span></div>
-        <span class="more">자세히 보기 →</span>
-      </a>
-      <a class="card prod" href="products.html#finance">
-        <span class="tag">소유권 이전</span>
-        <h3>금융리스</h3>
-        <p>차량을 자산으로 등록하고 감가상각과 이자비용을 처리합니다. 만기 시 소유권이 이전됩니다.</p>
-        <div class="key">자산 계상 <span>· 감가상각 + 이자</span></div>
-        <span class="more">자세히 보기 →</span>
-      </a>
-      <a class="card prod" href="products.html#installment">
-        <span class="tag">처음부터 내 명의</span>
-        <h3>할부</h3>
-        <p>출고 시점부터 차량이 본인 명의가 됩니다. 원금과 이자를 나누어 납입합니다.</p>
-        <div class="key">즉시 소유 <span>· 원금 + 이자 분할</span></div>
-        <span class="more">자세히 보기 →</span>
-      </a>
-      <a class="card prod" href="products.html#used">
-        <span class="tag">출고 대기 없음</span>
-        <h3>중고차 리스</h3>
-        <p>중고 화물차도 리스로 진행하실 수 있습니다. 차종과 필요 시기를 주시면 확인해 드립니다.</p>
-        <div class="key">리스 전용 <span>· 정비 서비스 미포함</span></div>
-        <span class="more">자세히 보기 →</span>
-      </a>
+    <div class="tbl-scroll rv">
+      <table class="cmp">
+        <thead>
+          <tr><th scope="col">구분</th><th scope="col">운용리스<small>경비처리 유리</small></th><th scope="col">금융리스<small>만기에 소유권 이전</small></th><th scope="col">할부<small>처음부터 내 명의</small></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">차량 명의</th><td>리스사</td><td>리스사 (만기 시 이전)</td><td>고객 본인</td></tr>
+          <tr><th scope="row">회계 처리</th><td>리스료 전액 비용 처리</td><td>자산 계상, 감가상각 + 이자비용</td><td>자산 계상, 감가상각 + 이자비용</td></tr>
+          <tr><th scope="row">부채비율 영향</th><td>없음</td><td>있음</td><td>있음</td></tr>
+          <tr><th scope="row">초기 부담</th><td>선납금 · 보증금 조정</td><td>선납금 조정</td><td>선수금 조정</td></tr>
+          <tr><th scope="row">만기</th><td>반납 · 연장 · 인수</td><td>소유권 이전</td><td>완납 시 종료</td></tr>
+          <tr><th scope="row">정비포함 · 중고차</th><td>둘 다 가능</td><td>둘 다 가능</td><td>해당 없음</td></tr>
+          <tr class="fit"><th scope="row">이런 분께</th><td>비용 처리를 늘리고 차를 주기적으로 바꾸실 분</td><td>끝까지 쓰고 소유하실 분</td><td>절차를 단순하게 가져가실 분</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cmp-foot">
+      <p>영업용(노란 번호판)과 자가용(흰 번호판)에 따라 취득세 · 보험료 · 심사 기준이 달라집니다. 실제 금리와 승인 조건은 금융사 심사 결과로 정해집니다.</p>
+      <a href="products.html">상품안내 자세히 보기</a>
     </div>
   </div>
 </section>
 
 <!-- ===== 특장 원스톱 ===== -->
-<section class="sec tint">
+<section class="hsec tint" id="onestop" style="scroll-margin-top:64px">
   <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">One-stop</p>
-      <h2>차를 고르는 데서 끝나지 않습니다</h2>
-      <p>화물차는 차 위에 무엇을 올리느냐가 진짜 일입니다. <b>장착 · 구조변경 · 반납 조건</b>까지 금융사와 미리 맞춰 드립니다.</p>
+    <div class="hhead row rv">
+      <div>
+        <h2>차를 고르는 데서 끝나지 않습니다</h2>
+        <p>화물차는 차 위에 무엇을 올리느냐가 진짜 일입니다. 장착 · 구조변경 · 반납 조건까지 금융사와 미리 맞춰 드립니다.</p>
+      </div>
+      <a class="lnk" href="special.html">특장 · 구조변경 원스톱 자세히 보기</a>
     </div>
-    <div class="grid g4">
-      <a class="card prod" href="special.html#include">
-        <span class="tag">목돈 부담 ↓</span>
+    <div class="os rv">
+      <a class="big" href="special.html#include">
+        <span class="tg">목돈 부담 줄이기</span>
         <h3>특장비 리스 포함</h3>
-        <p>탑 · 윙바디 · 냉동기 장착비를 금융사와 협의해 월 리스료에 함께 넣습니다.</p>
+        <p>특장비는 차량가의 절반에 이르기도 합니다. 탑 · 윙바디 · 냉동기 장착비를 금융사와 협의해 월 리스료에 함께 넣습니다.</p>
         <span class="more">자세히 보기 →</span>
+        <img src="assets/cars/ST1_%EC%B9%B4%EA%B3%A0_%EB%83%89%EB%8F%99/photo.png" alt="ST1 냉동 카고" loading="lazy">
       </a>
-      <a class="card prod" href="special.html#restore">
-        <span class="tag">철거 비용 없음</span>
+      <a href="special.html#restore">
+        <span class="tg">철거 비용 없음</span>
         <h3>원상복구 없는 반납</h3>
         <p>계약 전에 반납 조건을 확인해, 만기에 탑을 떼지 않고 반납하는 금융사로 진행합니다.</p>
         <span class="more">자세히 보기 →</span>
       </a>
-      <a class="card prod" href="special.html#structure">
-        <span class="tag">행정 대행</span>
+      <a href="special.html#structure">
+        <span class="tg">행정 대행</span>
         <h3>구조변경 · 등록</h3>
         <p>금융사 동의부터 구조변경 승인 · 검사 · 등록까지 출고 일정에 맞춰 대신 진행합니다.</p>
         <span class="more">자세히 보기 →</span>
       </a>
-      <a class="card prod" href="special.html#wrapping">
-        <span class="tag">출고와 동시</span>
+      <a class="wide" href="special.html#wrapping">
+        <span class="tg">출고와 동시</span>
         <h3>래핑 · 도색</h3>
-        <p>회사 로고 래핑과 도색을 장착 일정 사이에 함께 진행해 인도를 늦추지 않습니다.</p>
+        <p>회사 로고 래핑과 도색을 장착 일정 사이에 함께 진행해 인도를 늦추지 않습니다. 여러 대를 같은 디자인으로 맞출 때도 한 번에 진행합니다.</p>
         <span class="more">자세히 보기 →</span>
       </a>
-    </div>
-    <div class="btn-row center" style="margin-top:28px">
-      <a class="btn btn-navy" href="special.html">특장 · 구조변경 원스톱 자세히 보기</a>
     </div>
   </div>
 </section>
 
 <!-- ===== 정비포함 ===== -->
-<section class="sec dark">
+<section class="mnt">
   <div class="wrap mnt-grid">
     <div>
-      <p class="eyebrow" style="font-size:11px;letter-spacing:.18em;color:#C9A84C;font-weight:700;text-transform:uppercase;margin-bottom:10px">Maintenance</p>
       <h2>정비비까지 <em>월 납입금 하나로</em></h2>
-      <p>
-        화물차는 주행거리가 길어 소모품 교체 주기가 빠릅니다.
-        정비포함형을 선택하시면 엔진오일부터 타이어까지 정해진 범위의 정비를
-        월 납입금에 포함해 처리할 수 있습니다.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="products.html#maintenance">정비 상품 자세히 보기</a>
-      </div>
+      <p>화물차는 주행거리가 길어 소모품 교체 주기가 빠릅니다. 정비 항목을 월 납입금에 넣으면 예측하기 어려운 지출이 고정비가 됩니다.</p>
+      <div class="btn-row"><a class="btn btn-gold" href="products.html#maintenance">정비 상품 자세히 보기</a></div>
     </div>
-    <div class="mnt-list">
-      <div class="mnt-item">
-        <span class="ck">✓</span>
-        <div><b>정비 불포함형</b><span>정비는 직접 처리하고 납입금을 가장 낮게 가져가는 방식</span></div>
-      </div>
-      <div class="mnt-item">
-        <span class="ck">✓</span>
-        <div><b>실속형</b><span>엔진오일 · 오일필터 등 기본 소모품과 법정 정기점검 중심</span></div>
-      </div>
-      <div class="mnt-item">
-        <span class="ck">✓</span>
-        <div><b>일반형</b><span>기본 소모품에 브레이크패드 · 배터리 · 와이퍼 등을 추가</span></div>
-      </div>
-      <div class="mnt-item">
-        <span class="ck">✓</span>
-        <div><b>고급형</b><span>타이어 교체와 주요 부품까지 폭넓게 포함하는 방식</span></div>
-      </div>
+    <div class="tiers">
+      <div class="tier"><b>불포함형</b><ul><li>정비는 직접</li><li>납입금 최저</li></ul></div>
+      <div class="tier"><b>실속형</b><ul><li>법정 정기점검</li><li>엔진오일 · 필터</li></ul></div>
+      <div class="tier"><b>일반형</b><ul><li>실속형 항목</li><li>브레이크 패드</li><li>배터리 · 와이퍼</li></ul></div>
+      <div class="tier"><b>고급형</b><ul><li>일반형 항목</li><li>타이어 교체</li><li>주요 소모 부품</li></ul></div>
     </div>
   </div>
 </section>
 
 <!-- ===== 절차 ===== -->
-<section class="sec tint">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Process</p>
-      <h2>견적요청부터 출고까지</h2>
-      <p>온라인으로 조건을 남기시면 나머지는 저희가 준비해 드립니다.</p>
+<section class="hsec" id="how" style="scroll-margin-top:64px">
+  <div class="wrap vid">
+    <div class="rv">
+      <div class="hhead">
+        <h2>견적요청부터 출고까지</h2>
+        <p>온라인으로 조건을 남기시면 나머지는 저희가 준비해 드립니다.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>견적 요청 <span class="tm">1분</span></h3><p>차량과 조건을 선택해 온라인으로 신청합니다.</p></li>
+        <li><h3>견적서 발송 <span class="tm">영업일 1일 이내</span></h3><p>조건별 월 납입금을 정리해 이메일로 보내드립니다.</p></li>
+        <li><h3>상담 · 심사</h3><p>조건을 조율한 뒤 서류를 접수하고 금융사 심사를 진행합니다. 특장비 포함 · 반납 조건도 이때 협의합니다.</p></li>
+        <li><h3>계약 · 출고</h3><p>특장 장착 · 구조변경 · 래핑까지 마친 뒤 인도합니다.</p></li>
+      </ol>
     </div>
-    <div class="flow">
-      <div class="flow-item">
-        <div class="no">1</div>
-        <h3>견적 요청</h3>
-        <p>차량과 조건을 선택해 온라인으로 신청합니다. 1분이면 충분합니다.</p>
+    <div class="rv">
+      <div class="video-wrap">
+        <video controls playsinline preload="none"
+               poster="assets/video/mytruck-poster.jpg"
+               title="Mytruck 화물차 리스·할부 안내 영상">
+          <source src="assets/video/mytruck.mp4" type="video/mp4">
+          이 브라우저는 영상 재생을 지원하지 않습니다.
+          <a href="assets/video/mytruck.mp4">영상 내려받기</a>
+        </video>
       </div>
-      <div class="flow-item">
-        <div class="no">2</div>
-        <h3>견적서 발송</h3>
-        <p>영업일 1일 이내에 조건별 월 납입금을 정리해 이메일로 보내드립니다.</p>
-      </div>
-      <div class="flow-item">
-        <div class="no">3</div>
-        <h3>상담 · 심사</h3>
-        <p>조건을 조율한 뒤 서류를 접수하고 금융사 심사를 진행합니다. 특장비 포함 · 반납 조건도 이때 금융사와 협의합니다.</p>
-      </div>
-      <div class="flow-item">
-        <div class="no">4</div>
-        <h3>계약 · 출고</h3>
-        <p>계약서를 작성하고 차량을 출고합니다. 특장 장착 · 구조변경 · 래핑까지 마친 뒤 인도합니다.</p>
-      </div>
+      <p class="video-note">40초면 이해되는 화물차 리스 · 소리를 켜고 보세요</p>
     </div>
   </div>
 </section>
 
-<!-- ===== 홍보영상 ===== -->
-<section class="sec">
-  <div class="wrap">
-    <div class="sec-head">
-      <p class="eyebrow">Video</p>
-      <h2>40초면 이해되는 화물차 리스</h2>
-      <p>리스와 할부, 무엇이 어떻게 다른지 짧게 정리했습니다.</p>
+<!-- ===== 자주 묻는 질문 ===== -->
+<section class="hsec tint" id="faq" style="scroll-margin-top:64px">
+  <div class="wrap faq-wrap">
+    <div class="hhead">
+      <h2>자주 묻는 질문</h2>
+      <p>더 궁금한 점은 전화나 문의하기로 남겨 주세요.</p>
+      <a href="contact.html">문의하기</a>
     </div>
-    <div class="video-wrap">
-      <video controls playsinline preload="none"
-             poster="assets/video/mytruck-poster.jpg"
-             title="Mytruck 화물차 리스·할부 안내 영상">
-        <source src="assets/video/mytruck.mp4" type="video/mp4">
-        이 브라우저는 영상 재생을 지원하지 않습니다.
-        <a href="assets/video/mytruck.mp4">영상 내려받기</a>
-      </video>
+    <div class="faq">
+      <details><summary>특장비를 정말 리스료에 넣을 수 있나요?</summary><div class="a">금융사마다 기준이 달라 모든 경우에 되는 것은 아닙니다. 특장 심사 경험이 있는 금융사를 골라 사양과 금액 구성을 미리 설명하고 협의합니다. 견적 단계에서 포함 가능 여부와 조건을 함께 안내드립니다.</div></details>
+      <details><summary>원상복구 없이 반납한다는 건 어떤 뜻인가요?</summary><div class="a">운용리스 만기에 차를 돌려줄 때, 올린 탑이나 장착물을 떼어내지 않고 그 상태 그대로 반납하는 조건입니다. 반납 조건은 출고 후 바꾸기 어려워 계약 전에 금융사와 확인하고, 조건이 맞는 금융사로 진행합니다.</div></details>
+      <details><summary>운용리스와 금융리스는 무엇이 다른가요?</summary><div class="a">운용리스는 차량이 자산으로 잡히지 않고 리스료 전액을 비용 처리하며, 만기에 반납 · 연장 · 인수를 고릅니다. 금융리스는 차량을 자산으로 등록해 감가상각과 이자비용을 처리하고, 만기에 소유권이 넘어옵니다.</div></details>
+      <details><summary>신용점수가 낮아도 화물차 리스가 되나요?</summary><div class="a">저신용자 상품은 운전면허증만 있으면 신청하실 수 있습니다. 연체 중, 신용불량, 개인회생인 분도 상담받으실 수 있습니다. 견적요청 첫 화면에서 「저신용자 상품」을 고르세요.</div></details>
+      <details><summary>영업용과 자가용은 어떻게 다른가요?</summary><div class="a">영업용(노란색 번호판)은 운수사업 허가와 번호판이 필요하고, 자가용(흰색 번호판)은 자기 물건 운반에만 쓸 수 있습니다. 번호판 종류에 따라 취득세 · 보험료 · 심사 기준이 달라지므로 견적 요청 때 함께 골라 주세요.</div></details>
+      <details><summary>이미 운행 중인 리스 차량도 구조변경이 되나요?</summary><div class="a">명의자인 금융사의 동의가 필요합니다. 현재 계약 내용과 원하시는 사양을 알려주시면 금융사와 협의해 가능 여부와 절차를 안내드립니다.</div></details>
+      <details><summary>중고 화물차도 리스가 되나요?</summary><div class="a">네. 출고 대기 없이 바로 투입해야 할 때 중고 화물차도 리스로 진행하실 수 있습니다. 리스로만 진행되며 정비 서비스는 포함되지 않습니다. 견적요청 화면에서 제조사 대신 「중고」를 고르세요.</div></details>
+      <details><summary>상담이나 대행에 별도 비용이 드나요?</summary><div class="a">견적 · 상담 · 금융사 협의 · 구조변경 진행 안내에는 별도 수수료를 받지 않습니다. 특장 제작비, 구조변경 검사 수수료, 래핑 비용처럼 실제로 발생하는 비용은 견적에 항목별로 적어 드립니다.</div></details>
     </div>
-    <p class="video-note">소리를 켜고 보시면 더 잘 들립니다 · 40초</p>
   </div>
 </section>
 
@@ -427,6 +398,16 @@
   </div>
 </footer>
 
+<!-- 오른쪽 빠른 메뉴 (넓은 화면) -->
+<nav class="qm" aria-label="빠른 메뉴">
+  <a class="main" href="quote.html">견적<br>요청</a>
+  <a href="tel:0269250516">전화<br>상담</a>
+  <a href="quote.html?pc=struct">구조변경<br>상품</a>
+  <a href="quote.html?pc=low">저신용<br>상품</a>
+  <a href="#faq">자주 묻는<br>질문</a>
+  <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">맨 위로</a>
+</nav>
+
 <!-- 모바일 하단 고정 -->
 <div class="mobile-bar">
   <a class="tel" href="tel:0269250516">전화 상담</a>
@@ -464,63 +445,93 @@
   document.addEventListener('keydown', onKey);
 })();
 
+/* 사진: photo.png → photo.jpg → 트럭 실루엣 */
+var MT_PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70" fill="none" stroke="#0A1628" stroke-width="3">' +
+  '<path d="M4 50V22h52v28M56 32h20l14 14v4M4 50h12M32 50h32M84 50h12"/>' +
+  '<circle cx="24" cy="52" r="8"/><circle cx="76" cy="52" r="8"/></svg>');
+window.carImgFail = function (img) {
+  var next = img.getAttribute('data-next');
+  if (next) { img.removeAttribute('data-next'); img.src = next; return; }
+  img.onerror = null;
+  img.src = MT_PH;
+  img.className = 'ph';
+};
+
+var ALL_CARS = buildCatalog();
+
+/* 신뢰 지표 — 가격표에서 직접 센다 */
+(function () {
+  var trims = ALL_CARS.reduce(function (s, v) { return s + v.trimCount; }, 0);
+  document.getElementById('pfModels').innerHTML = ALL_CARS.length + '<small>종</small>';
+  document.getElementById('pfTrims').innerHTML = trims.toLocaleString() + '<small>개</small>';
+})();
+
 /* ================================================
-   히어로 슬라이더
+   빠른 견적 — 고른 값을 quote.html 로 넘긴다
    ================================================ */
 (function () {
-  var track = document.getElementById('heroTrack');
-  if (!track) return;
-  var total = track.children.length, i = 0, timer = null;
+  var pc = 'general';
+  var segs = document.querySelectorAll('#qfPc button');
+  segs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      pc = b.dataset.v;
+      segs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
 
-  function go(n) {
-    i = (n + total) % total;
-    track.style.transform = 'translateX(-' + (i * 100) + '%)';
-    document.getElementById('heroNow').textContent = i + 1;
-  }
-  function play()  { stop(); timer = setInterval(function () { go(i + 1); }, 6000); }
-  function stop()  { if (timer) clearInterval(timer); }
+  var elM = document.getElementById('qfModel'), elCar = document.getElementById('qfCar');
+  var groups = {};
+  ALL_CARS.forEach(function (v, i) { (groups[v.brand + ' ' + v.model] ||= []).push(i); });
+  elM.innerHTML = '<option value="">차종 선택</option>' + Object.keys(groups).map(function (g) {
+    return '<optgroup label="' + g + '">' + groups[g].map(function (i) {
+      return '<option value="' + i + '">' + ALL_CARS[i].name + '</option>';
+    }).join('') + '</optgroup>';
+  }).join('');
 
-  document.getElementById('heroPrev').addEventListener('click', function () { go(i - 1); play(); });
-  document.getElementById('heroNext').addEventListener('click', function () { go(i + 1); play(); });
+  elM.addEventListener('change', function () {
+    var v = ALL_CARS[elM.value];
+    if (!v) { elCar.className = 'qf-car empty'; elCar.textContent = '차종을 고르면 사진과 시작 가격이 나옵니다.'; return; }
+    elCar.className = 'qf-car';
+    elCar.innerHTML = '<img src="' + v.imgs[0] + '" data-next="' + v.imgs[1] + '" alt="" onerror="carImgFail(this)">' +
+      '<div><div class="nm">' + v.brand + ' ' + v.name + '</div>' +
+      '<div class="pr">차량가 <b>' + manwon(v.price) + '원</b>부터 · 트림 ' + v.trimCount + '개</div></div>';
+  });
 
-  // 탭을 벗어나 있을 때는 굳이 돌리지 않는다
-  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : play(); });
-  play();
+  document.getElementById('qfGo').addEventListener('click', function () {
+    var v = ALL_CARS[elM.value];
+    var url = v ? quoteUrl(v) : 'quote.html?';
+    var q = new URLSearchParams(url.split('?')[1] || '');
+    q.set('pc', pc);
+    var prod = document.getElementById('qfProd').value; if (prod) q.set('prod', prod);
+    var term = document.getElementById('qfTerm').value; if (term) q.set('term', term);
+    location.href = 'quote.html?' + q.toString();
+  });
 })();
 
 /* ================================================
    내 차 선택하기
    ================================================ */
 (function () {
-  var ALL = buildCatalog();
-  var PAGE = 8;                       // 한 번에 보여줄 카드 수
-  var state = { tab: 'all', brand: '전체', q: '', shown: PAGE };
+  var ALL = ALL_CARS;
+  var PAGE = 8;
+  var BANDS = [
+    { k: 'all', label: '전체 가격', min: 0, max: Infinity },
+    { k: 'b3',  label: '3천만원 미만', min: 0, max: 30000000 },
+    { k: 'b4',  label: '3천만원대', min: 30000000, max: 40000000 },
+    { k: 'b5',  label: '4천만원 이상', min: 40000000, max: Infinity }
+  ];
+  var state = { tab: 'all', brand: '전체', band: 'all', sort: 'rec', q: '', shown: PAGE };
 
-  var elGrid   = document.getElementById('carGrid');
-  var elTabs   = document.getElementById('carTabs');
-  var elBrands = document.getElementById('carBrands');
-  var elMore   = document.getElementById('carMore');
+  var elGrid = document.getElementById('carGrid'), elTabs = document.getElementById('carTabs');
+  var elBrands = document.getElementById('carBrands'), elBands = document.getElementById('carBands');
+  var elMore = document.getElementById('carMore'), elCount = document.getElementById('carCount');
 
-  /* 사진이 아직 없는 차량에 들어갈 트럭 실루엣 */
-  var PLACEHOLDER =
-    'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70" fill="none" stroke="#0A1628" stroke-width="3">' +
-      '<path d="M4 50V22h52v28M56 32h20l14 14v4M4 50h12M32 50h32M84 50h12"/>' +
-      '<circle cx="24" cy="52" r="8"/><circle cx="76" cy="52" r="8"/></svg>');
-
-  /* photo.png 를 먼저 찾고 없으면 photo.jpg, 그것도 없으면 회색 트럭 그림.
-     사진을 넣는 대로 그 차부터 바뀐다. */
-  window.carImgFail = function (img) {
-    var next = img.getAttribute('data-next');
-    if (next) { img.removeAttribute('data-next'); img.src = next; return; }
-    img.onerror = null;
-    img.src = PLACEHOLDER;
-    img.className = 'ph';
-  };
-
-  function matches(v) {
-    if (state.tab !== 'all' && v.tab !== state.tab) return false;
+  function matches(v, ignoreTab) {
+    if (!ignoreTab && state.tab !== 'all' && v.tab !== state.tab) return false;
     if (state.brand !== '전체' && v.brand !== state.brand) return false;
+    var b = BANDS.filter(function (x) { return x.k === state.band; })[0];
+    if (v.price < b.min || v.price >= b.max) return false;
     if (state.q) {
       var hay = (v.brand + v.name + v.sub + v.tags.join('')).replace(/\s/g, '').toLowerCase();
       if (hay.indexOf(state.q) === -1) return false;
@@ -529,18 +540,18 @@
   }
 
   function cardHTML(v) {
-    var badge = v.badge
-      ? '<span class="badge ' + v.badge.tone + '">' + v.badge.text + '</span>' : '';
+    var badge = v.badge ? '<span class="badge ' + v.badge.tone + '">' + v.badge.text + '</span>' : '';
+    var tags = v.tags.map(function (t) { return '<span>' + t.replace(/^#/, '') + '</span>'; }).join('');
     return '' +
       '<a class="car" href="' + quoteUrl(v) + '">' +
         '<div class="car-img">' + badge +
-          '<img src="' + v.imgs[0] + '" alt="' + v.name + '" loading="lazy" ' +
+          '<img src="' + v.imgs[0] + '" alt="' + v.brand + ' ' + v.name + '" loading="lazy" ' +
                'data-next="' + v.imgs[1] + '" onerror="carImgFail(this)">' +
         '</div>' +
         '<div class="car-body">' +
           '<div class="brand">' + v.brand + '</div>' +
           '<h3>' + v.name + '</h3>' +
-          '<div class="tags">' + v.tags.join(' ') + '</div>' +
+          '<div class="fuel">' + tags + '<span>트림 ' + v.trimCount + '개</span></div>' +
           '<div class="car-price">' +
             '<div class="lbl">차량가</div>' +
             '<div class="val">' + manwon(v.price) + '원<span>부터</span></div>' +
@@ -551,63 +562,58 @@
   }
 
   function render() {
-    var list = ALL.filter(matches);
+    var list = ALL.filter(function (v) { return matches(v); });
+    if (state.sort === 'low')  list = list.slice().sort(function (a, b) { return a.price - b.price; });
+    if (state.sort === 'high') list = list.slice().sort(function (a, b) { return b.price - a.price; });
 
+    elCount.innerHTML = '조건에 맞는 차량 <b>' + list.length + '</b>종';
     if (!list.length) {
-      elGrid.innerHTML = '<p class="car-none">조건에 맞는 차량이 없습니다.<br>다른 탭이나 검색어로 찾아보세요.</p>';
+      elGrid.innerHTML = '<p class="car-none">조건에 맞는 차량이 없습니다.<br>가격대나 검색어를 바꿔 보세요.</p>';
       elMore.style.display = 'none';
     } else {
       elGrid.innerHTML = list.slice(0, state.shown).map(cardHTML).join('');
       elMore.style.display = list.length > state.shown ? 'block' : 'none';
-      document.getElementById('carMoreBtn').textContent =
-        '차량 더보기 (' + (list.length - state.shown) + '대)';
+      document.getElementById('carMoreBtn').textContent = '차량 더보기 (' + (list.length - state.shown) + '대)';
     }
-
-    // 탭 옆 숫자는 지금 브랜드·검색어 기준으로 다시 센다
     Array.prototype.forEach.call(elTabs.children, function (btn) {
       var key = btn.dataset.k;
-      var saved = state.tab; state.tab = key;
-      var n = ALL.filter(matches).length;
-      state.tab = saved;
+      var n = ALL.filter(function (v) { return matches(v, true) && (key === 'all' || v.tab === key); }).length;
       btn.querySelector('.n').textContent = n;
       btn.classList.toggle('on', key === state.tab);
+      btn.setAttribute('aria-selected', key === state.tab ? 'true' : 'false');
     });
-    Array.prototype.forEach.call(elBrands.children, function (btn) {
-      btn.classList.toggle('on', btn.dataset.b === state.brand);
+    Array.prototype.forEach.call(elBrands.children, function (btn) { btn.classList.toggle('on', btn.dataset.b === state.brand); });
+    Array.prototype.forEach.call(elBands.children, function (btn) {
+      var on = btn.dataset.k === state.band;
+      btn.classList.toggle('on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
   }
 
-  /* 탭 */
   elTabs.innerHTML = CAT_TABS.map(function (t) {
-    return '<button type="button" role="tab" data-k="' + t.key + '">' +
-           t.label + '<span class="n"></span></button>';
+    return '<button type="button" role="tab" data-k="' + t.key + '">' + t.label + '<span class="n"></span></button>';
   }).join('');
   elTabs.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     state.tab = b.dataset.k; state.shown = PAGE; render();
   });
-
-  /* 브랜드 */
-  var brands = ['전체'].concat(Object.keys(TRUCK_DATA));
-  elBrands.innerHTML = brands.map(function (b) {
+  elBrands.innerHTML = ['전체'].concat(Object.keys(TRUCK_DATA)).map(function (b) {
     return '<button type="button" data-b="' + b + '">' + b + '</button>';
   }).join('');
   elBrands.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     state.brand = b.dataset.b; state.shown = PAGE; render();
   });
-
-  /* 검색 */
+  elBands.innerHTML = BANDS.map(function (b) { return '<button type="button" data-k="' + b.k + '">' + b.label + '</button>'; }).join('');
+  elBands.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    state.band = b.dataset.k; state.shown = PAGE; render();
+  });
+  document.getElementById('carSort').addEventListener('change', function (e) { state.sort = e.target.value; state.shown = PAGE; render(); });
   document.getElementById('carSearch').addEventListener('input', function (e) {
-    state.q = e.target.value.replace(/\s/g, '').toLowerCase();
-    state.shown = PAGE; render();
+    state.q = e.target.value.replace(/\s/g, '').toLowerCase(); state.shown = PAGE; render();
   });
-
-  /* 더보기 */
-  document.getElementById('carMoreBtn').addEventListener('click', function () {
-    state.shown += PAGE; render();
-  });
-
+  document.getElementById('carMoreBtn').addEventListener('click', function () { state.shown += PAGE; render(); });
   render();
 })();
 
@@ -658,6 +664,16 @@
       document.getElementById('loading').classList.remove('show');
     }
   });
+})();
+
+/* 섹션이 화면에 들어오면 살짝 올라오게 */
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  els.forEach(function (e) { io.observe(e); });
 })();
 </script>
 <!-- 네이버 프리미엄 로그분석 (공통) -->

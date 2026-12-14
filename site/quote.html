@@ -1597,6 +1597,22 @@ function showToast(msg) {
   if (card) card.click();
 })();
 
+/* 홈의 빠른 견적(quote.html?prod=운용리스&term=48개월)에서 넘어오면 상품 종류 · 계약 기간을 미리 골라 둔다 */
+(function prefillProductTerm() {
+  const q = new URLSearchParams(location.search);
+  const prod = q.get("prod"), term = q.get("term");
+  if (prod) {
+    const card = Array.from(document.querySelectorAll("#product-grp .sel-card"))
+      .find(c => c.querySelector(".ct").textContent.trim() === prod);
+    if (card) card.click();
+  }
+  if (term) {
+    const chip = Array.from(document.querySelectorAll("#period-grp .chip"))
+      .find(c => c.textContent.trim() === term);
+    if (chip) chip.click();
+  }
+})();
+
 (function prefillFromUrl() {
   const q = new URLSearchParams(location.search);
   if (!q.get("brand")) return;
