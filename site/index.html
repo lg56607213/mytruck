@@ -56,6 +56,11 @@
     <button type="button" class="mt-pop-x" id="mtPopX" aria-label="닫기">&times;</button>
     <p class="mt-pop-tag">Mytruck 신규 상품 안내</p>
     <div class="duo-grid">
+      <a class="duo-card" href="porter.html">
+        <span class="duo-badge open">포터 · 봉고 즉시출고</span>
+        <h2>보증금 · 선납금 0원 <br><em>포터 월 342,000원부터</em></h2>
+        <span class="duo-link">가격 보기 &rarr;</span>
+      </a>
       <a class="duo-card" href="quote.html?pc=struct">
         <span class="duo-badge">구조변경 · 용도변경</span>
         <h2>구조변경 비용 <br><em>리스료에 포함</em></h2>
@@ -75,6 +80,60 @@
     </div>
   </div>
 </div>
+
+<!-- ===== 즉시출고 배너 : 포터 · 봉고 (금액은 2026-12-15 제휴 금융사 견적 기준, 12/25 까지) ===== -->
+<section id="nowBanner" class="nb">
+  <div class="wrap nb-in">
+    <div class="nb-head">
+      <span class="nb-tag">즉시출고</span>
+      <b>보증금 0원 · 선납금 0원</b>
+      <span class="nb-sub">포터 · 봉고 바로 받을 수 있는 차량을 확인해 드립니다</span>
+    </div>
+    <div class="nb-cards">
+      <a class="nb-card" href="porter.html#price">
+        <img src="assets/cars/포터II_카고_2WD/photo.png" alt="현대 포터2 카고" width="150" height="94">
+        <div>
+          <span class="nb-name">현대 포터2 슈퍼캡 · 더블캡</span>
+          <span class="nb-price">월 <b>342,000</b>원부터</span>
+          <span class="nb-go">가격 보기 →</span>
+        </div>
+      </a>
+      <a class="nb-card" href="porter.html#bongo">
+        <img src="assets/cars/봉고3_EV_카고_초장축_2WD/photo.png" alt="기아 봉고3 카고" width="150" height="94">
+        <div>
+          <span class="nb-name">기아 봉고3 1톤 카고</span>
+          <span class="nb-price">차량가 <b>2,055</b>만원부터</span>
+          <span class="nb-go">즉시출고 견적 상담 →</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .nb { background: #C9A84C; color: #0A1628; padding: 16px 0; }
+  .nb-in { display: grid; grid-template-columns: auto 1fr; gap: 22px; align-items: center; }
+  .nb-head { display: flex; flex-direction: column; gap: 4px; }
+  .nb-tag { align-self: flex-start; padding: 4px 10px; border-radius: 100px; background: #0A1628; color: #C9A84C; font-size: 12px; font-weight: 800; }
+  .nb-head b { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; }
+  .nb-sub { font-size: 13px; font-weight: 600; color: #2A2308; word-break: keep-all; }
+  .nb-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .nb-card { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; background: #fff; color: #0A1628; transition: box-shadow .15s, transform .15s; }
+  .nb-card:hover { box-shadow: 0 8px 22px rgba(10,22,40,.22); transform: translateY(-1px); }
+  .nb-card img { width: 104px; height: auto; flex: none; }
+  .nb-name { display: block; font-size: 13px; font-weight: 700; color: #4B5563; }
+  .nb-price { display: block; font-size: 15px; font-weight: 700; color: #0A1628; }
+  .nb-price b { font-size: 24px; font-weight: 800; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .nb-go { display: block; font-size: 12.5px; font-weight: 800; color: #8A6116; }
+  @media (max-width: 860px) {
+    .nb-in { grid-template-columns: 1fr; gap: 12px; }
+    .nb-head b { font-size: 19px; }
+  }
+  @media (max-width: 560px) {
+    .nb-cards { grid-template-columns: 1fr; gap: 8px; }
+    .nb-card img { width: 84px; }
+    .nb-price b { font-size: 21px; }
+  }
+</style>
 
 <!-- ===== 히어로 + 빠른 견적 ===== -->
 <section class="hx">

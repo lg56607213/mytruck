@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>포터 리스 보증금 0원 · 선납금 0원 · 월 342,000원부터 | Mytruck</title>
+<title>포터 · 봉고 즉시출고 리스 보증금 0원 · 선납금 0원 · 월 342,000원부터 | Mytruck</title>
 <meta name="naver-site-verification" content="ba15a35a7137718109d8a6f28fefdc6672f54ff2">
 <meta name="description" content="포터2 슈퍼캡 월 342,000원, 더블캡 월 362,600원부터(60개월 운용리스). 보증금 0원 · 선납금 0원, 블랙박스 · 썬팅 포함. 즉시출고 가능 차량을 확인해 드립니다. 개인회생 · 저신용도 상담 가능.">
 <link rel="canonical" href="https://mytruck.kr/porter">
@@ -75,6 +75,14 @@
     background: #0A1628; color: #fff; font-size: 15.5px; font-weight: 800; font-family: inherit; cursor: pointer;
   }
   .price .pick:hover { background: #17253C; }
+  .bongo { margin-top: 18px; display: grid; grid-template-columns: 150px 1fr auto; gap: 18px; align-items: center; border: 1px solid #E5E8EE; border-radius: 16px; background: #fff; padding: 18px 22px; }
+  .bongo img { width: 150px; height: auto; }
+  .bongo .cab { font-size: 13px; font-weight: 800; color: #8A6116; }
+  .bongo h3 { margin-top: 2px; font-size: 19px; font-weight: 800; color: #0A1628; letter-spacing: -.02em; }
+  .bongo .spec { margin-top: 6px; font-size: 13.5px; color: #4B5563; line-height: 1.7; word-break: keep-all; }
+  .bongo .pick { border: 0; border-radius: 10px; padding: 14px 18px; background: #0A1628; color: #fff; font-size: 15px; font-weight: 800; font-family: inherit; cursor: pointer; white-space: nowrap; }
+  .bongo .pick:hover { background: #17253C; }
+  @media (max-width: 760px) { .bongo { grid-template-columns: 92px 1fr; gap: 12px; padding: 16px; } .bongo img { width: 92px; } .bongo .pick { grid-column: 1 / -1; } }
   .cond { margin-top: 20px; padding: 18px 20px; border-radius: 12px; background: #fff; border: 1px solid #E5E8EE; font-size: 13.5px; color: #4B5563; line-height: 1.9; word-break: keep-all; }
   .cond b { color: #0A1628; }
 
@@ -160,7 +168,7 @@
       </div>
       <p class="lead">계약할 때 내는 보증금도, 미리 내는 선납금도 없습니다. 슈퍼캡 월 342,000원, 더블캡 월 362,600원부터(60개월 운용리스). 즉시출고 가능 차량을 확인해 안내합니다.</p>
       <div class="pt-points">
-        <span>즉시출고 확인</span>
+        <span>포터 · 봉고 즉시출고 확인</span>
         <span>블랙박스 · 썬팅 포함</span>
         <span>자동변속기 · LPG</span>
         <span>개인회생 · 저신용 상담</span>
@@ -182,6 +190,7 @@
         <option>슈퍼캡 스마트 · 48개월 (월 356,500원)</option>
         <option>더블캡 스마트 · 60개월 (월 362,600원)</option>
         <option>더블캡 스마트 · 48개월 (월 377,900원)</option>
+        <option>봉고3 1톤 카고 (견적 상담)</option>
         <option>카고 다른 사양</option>
         <option>내장탑차</option>
         <option>냉동 · 냉장탑차</option>
@@ -240,8 +249,17 @@
         <button type="button" class="pick" data-kind="더블캡 스마트 · 60개월 (월 362,600원)">더블캡 이 조건으로 상담</button>
       </div>
     </div>
+    <div class="bongo" id="bongo">
+      <img src="assets/cars/봉고3_EV_카고_초장축_2WD/photo.png" alt="기아 봉고3 카고" loading="lazy">
+      <div>
+        <p class="cab">기아</p>
+        <h3>봉고3 1톤 카고 (LPG)</h3>
+        <p class="spec">차량가 2,055만원부터 (킹캡 L 라이트 · 2WD 기준, 옵션 제외). 즉시출고 가능 차량과 월 납입금은 원하시는 캡 · 트림을 듣고 바로 견적 내어 드립니다.</p>
+      </div>
+      <button type="button" class="pick" data-kind="봉고3 1톤 카고 (견적 상담)">봉고 즉시출고 견적 상담</button>
+    </div>
     <div class="cond">
-      <b>견적 조건</b> — 운용리스, 약정 주행거리 연 2만km, 차량 등록비용과 자동차세 포함, 보험과 정비는 별도입니다.
+      <b>포터 견적 조건</b> — 운용리스, 약정 주행거리 연 2만km, 차량 등록비용과 자동차세 포함, 보험과 정비는 별도입니다.
       만기 인수가는 슈퍼캡 48개월 13,861,800원 · 60개월 12,253,700원, 더블캡 48개월 14,737,000원 · 60개월 13,027,300원입니다.<br>
       2026년 12월 15일 제휴 금융사 견적 기준이며 12월 25일까지 유효합니다. 출고 시점의 차량가 · 세제 변동과 고객 신용도에 따라 금액이 달라질 수 있습니다.
     </div>
