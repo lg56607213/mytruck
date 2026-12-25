@@ -283,3 +283,17 @@ document.addEventListener('click', function (e) {
   var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"]') : null;
   if (a) mtNaverConv('custom001');
 }, true);
+
+/* ================================================
+   카카오톡 상담 버튼
+   채널을 만든 뒤 주소를 넣으면 data-mt-kakao 버튼이 나타난다. 비어 있으면 숨긴다.
+   예) var MT_KAKAO_CHANNEL = "https://pf.kakao.com/_abcdE";
+   ================================================ */
+var MT_KAKAO_CHANNEL = "";
+document.querySelectorAll('[data-mt-kakao]').forEach(function (a) {
+  if (!MT_KAKAO_CHANNEL) { a.hidden = true; return; }
+  a.href = MT_KAKAO_CHANNEL.replace(/\/+$/, '') + '/chat';
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.hidden = false;
+});

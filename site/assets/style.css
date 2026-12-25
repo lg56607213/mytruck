@@ -292,6 +292,7 @@ ul.dot li b { color: #0A1628; }
   background: rgba(5,10,20,.62);
 }
 .mt-pop[hidden] { display: none; }
+[data-pp-show][hidden], [data-pp-hide][hidden], [data-pp-row][hidden], [data-mt-kakao][hidden] { display: none !important; }
 .mt-pop-box {
   position: relative; width: 100%; max-width: 420px; max-height: 100%; overflow: auto;
   background: #0A1628; border: 1px solid rgba(201,168,76,.45); border-radius: 18px;
