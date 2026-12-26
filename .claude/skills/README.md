@@ -8,6 +8,7 @@ Claude Code(VS Code)와 Claude가 이 저장소에서 화면 작업을 할 때 �
 | `impeccable` (+ `.claude/agents/impeccable-*.md`) | github.com/pbakaus/impeccable (`fa4e80b`) | Apache-2.0 | `/impeccable audit · critique · polish · bolder · quieter · animate …` 디자인 점검·다듬기 |
 | `taste-skill` | github.com/Leonxlnx/taste-skill (`952435f`) | MIT | 템플릿 티 안 나는 레이아웃·타이포·모션 규칙, 새 페이지 만들 때 |
 | `emil-design-eng`, `animate`, `review-animations`, `improve-animations`, `find-animation-opportunities`, `animation-performance`, `animation-vocabulary`, `choreograph`, `gestures`, `interrupt-ui`, `fix-layout-shift`, `remove-animations`, `apple-design`, `pick-ui-library`, `prototype`, `break-ui`, `learn-taste`, `ask-emil` | github.com/emilkowalski/skills (`8191efe`) | MIT | 애니메이션·인터랙션 품질, UI 디테일 |
+| `cro`, `copywriting`, `schema`, `seo-audit` | github.com/coreyhaines31/marketingskills (`52e78c7`) | MIT | 상담 신청 늘리기, 문구, 구조화 데이터, 검색 점검. 2026-12-26 추가 |
 
 ## 일부러 뺀 것
 
@@ -20,3 +21,8 @@ Claude Code(VS Code)와 Claude가 이 저장소에서 화면 작업을 할 때 �
 - Emil 스킬: 마크다운 지침만 있음.
 - Taste Skill: 지침 + 예시 HTML/JS/CSS 에셋(약 40MB, 스톡 사진·아이콘 포함) + Node 스크립트. 스크립트는 공개 에셋(jsDelivr 아이콘, Wikimedia 사진, Google Fonts)을 받고 로컬 헤드리스 Chrome으로 화면을 찍습니다. 프로젝트 데이터를 외부로 보내는 코드는 없습니다.
 - Impeccable: 지침 + 런처 스크립트. 런처는 GitHub 릴리스(github.com/pbakaus/impeccable/releases)에서만 엔진을 받고 체크섬을 확인합니다.
+- marketingskills: 40여 개 가운데 네 개만 넣었습니다. 마크다운 지침과 글자 수를 세는 스크립트 하나(`cro/scripts/screen-counts.mjs`)뿐이고, 시험용 `evals/`는 뺐습니다.
+
+## 속도와 접근성 점검
+
+`npx lighthouse@13.9.1 <주소> --only-categories=performance,accessibility,seo` (Apache-2.0, Node 22 이상). 저장소에는 넣지 않고 필요할 때 실행합니다.
