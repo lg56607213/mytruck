@@ -113,12 +113,16 @@ function mtSourceLabel() {
   if (s) {
     var main = s.src || s.utm_source || s.ref || '';
     if (main === 'naver_ad') main = '네이버 검색광고';
+    // 네이버 자동 추적 값만 붙어 온 광고 클릭이 '직접 방문'으로 적히지 않게 한다
+    if (!main && (s.n_media || s.n_keyword_id || s.n_keyword)) main = '네이버 검색광고';
     if (!main && s._ext) main = '외부 유입: ' + s._ext;
     var extra = [];
     if (s.utm_medium)   extra.push('매체 ' + s.utm_medium);
     if (s.utm_campaign) extra.push('캠페인 ' + s.utm_campaign);
     if (s.utm_content)  extra.push('소재 ' + s.utm_content);
     if (s.utm_term)     extra.push('검색어 ' + s.utm_term);
+    if (s.n_keyword)    extra.push('키워드 ' + s.n_keyword);
+    if (s.n_query)      extra.push('실제 검색어 ' + s.n_query);
     if (main) {
       return main + (extra.length ? ' (' + extra.join(', ') + ')' : '') +
              (s._at ? ' · 최초유입 ' + s._at : '');
