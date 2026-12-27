@@ -1,0 +1,42 @@
+/* 안내 글 (/guide, /guide/*) */
+.g-main { background: #fff; padding: 56px 0 80px; }
+.g-art { max-width: 800px; }
+.g-art h1 { font-size: 34px; font-weight: 800; color: #0A1628; letter-spacing: -.03em; line-height: 1.35; word-break: keep-all; }
+.g-crumb { margin-bottom: 12px; font-size: 15px; font-weight: 700; }
+.g-crumb a { color: #8A6116; text-decoration: underline; text-underline-offset: 3px; }
+.g-date { margin-top: 12px; font-size: 14px; color: #5B6472; }
+.g-art > p, .g-art > ul:not(.g-list), .g-art > ol { font-size: 17px; line-height: 1.85; color: #2F3846; word-break: keep-all; }
+.g-art > p { margin-top: 16px; }
+.g-art > p.g-crumb { margin-top: 0; font-size: 15px; }
+.g-art > p.g-date { margin-top: 12px; font-size: 14px; color: #5B6472; }
+.g-art > p.g-lead { margin-top: 24px; font-size: 19px; line-height: 1.8; color: #0A1628; font-weight: 500; }
+.g-art > h2 { margin-top: 48px; font-size: 24px; font-weight: 800; color: #0A1628; letter-spacing: -.02em; line-height: 1.4; word-break: keep-all; }
+.g-art > ul:not(.g-list), .g-art > ol { margin-top: 14px; padding-left: 24px; }
+.g-art > ul:not(.g-list) { list-style: disc; }
+.g-art > ol { list-style: decimal; }
+.g-art > ul:not(.g-list) li + li, .g-art > ol li + li { margin-top: 8px; }
+.g-t { width: 100%; margin-top: 20px; border-collapse: collapse; font-size: 16px; }
+.g-t th, .g-t td { padding: 13px 14px; border: 1px solid #DDE2EA; text-align: left; vertical-align: top; line-height: 1.6; color: #2F3846; word-break: keep-all; }
+.g-t thead th { background: #0A1628; color: #fff; font-weight: 700; }
+.g-t:not(.c2) tbody td:first-child { font-weight: 700; color: #0A1628; }
+.g-art > p.g-note { margin-top: 40px; padding-top: 18px; border-top: 1px solid #DDE2EA; font-size: 14.5px; line-height: 1.75; color: #4B5563; }
+.g-cta { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.g-tel { font-size: 16px; font-weight: 700; color: #0A1628; text-decoration: underline; text-underline-offset: 4px; }
+.g-more { margin-top: 56px; }
+.g-more h2 { font-size: 20px; font-weight: 800; color: #0A1628; }
+.g-more ul { margin-top: 10px; list-style: none; padding: 0; border-top: 2px solid #0A1628; }
+.g-more a { display: block; padding: 15px 0; border-bottom: 1px solid #DDE2EA; font-size: 16.5px; font-weight: 600; color: #0A1628; word-break: keep-all; }
+.g-more a:hover, .g-list a:hover b { color: #8A6116; }
+.g-list { margin-top: 32px; list-style: none; padding: 0; border-top: 2px solid #0A1628; }
+.g-list a { display: block; padding: 22px 0; border-bottom: 1px solid #DDE2EA; }
+.g-list b { display: block; font-size: 19px; line-height: 1.5; color: #0A1628; word-break: keep-all; }
+.g-list span { display: block; margin-top: 6px; font-size: 15.5px; line-height: 1.7; color: #4B5563; word-break: keep-all; }
+@media (max-width: 600px) {
+  .g-main { padding: 32px 0 56px; }
+  .g-art h1 { font-size: 26px; }
+  .g-art > p.g-lead { font-size: 17.5px; }
+  .g-art > h2 { margin-top: 40px; font-size: 21px; }
+  .g-t { font-size: 14.5px; }
+  .g-t th, .g-t td { padding: 10px 8px; }
+  .g-cta .btn { width: 100%; text-align: center; }
+}

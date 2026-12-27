@@ -556,3 +556,9 @@ ul.dot li b { color: #0A1628; }
   .no-call .nc-txt b { font-size: 15px; }
   .no-call .nc-txt span { font-size: 12.5px; }
 }
+
+/* 메뉴가 하나 늘어 좁은 PC 화면에서 두 줄로 꺾이지 않게 */
+@media (min-width: 881px) and (max-width: 990px) {
+  .site-header .logo span { display: none; }
+  .gnb a { padding: 9px 10px; font-size: 14px; white-space: nowrap; }
+}
