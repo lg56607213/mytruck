@@ -563,7 +563,8 @@ var ALL_CARS = buildCatalog();
   var groups = {};
   ALL_CARS.forEach(function (v, i) { (groups[v.brand + ' ' + v.model] ||= []).push(i); });
   elM.innerHTML = '<option value="">차종 선택</option>' + Object.keys(groups).map(function (g) {
-    return '<optgroup label="' + g + '">' + groups[g].map(function (i) {
+    var m = ALL_CARS[groups[g][0]];
+    return '<optgroup label="' + m.brand + ' ' + (TRUCK_LABELS[m.model] || m.model) + '">' + groups[g].map(function (i) {
       return '<option value="' + i + '">' + ALL_CARS[i].name + '</option>';
     }).join('') + '</optgroup>';
   }).join('');

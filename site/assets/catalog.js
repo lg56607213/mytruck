@@ -32,6 +32,7 @@ const CAT_TABS = [
      같은 사진 파일을 각 폴더에 하나씩 넣으면 된다.               */
 function carFolder(name) {
   return name
+    .replace(" 27MY", "")                     // 27MY 포터는 겉모습이 같아 기존 포터 사진을 쓴다
     .replace(/\(/g, "_").replace(/\)/g, "")   // 냉동탑차(킹캡) → 냉동탑차_킹캡
     .replace(/\s+/g, "_")
     .replace(/_+/g, "_")
@@ -51,7 +52,7 @@ const RULES = [
 
 /* 카드 순서 — 주력 차종을 앞에 둔다. 여기 없는 차는 뒤로, 같은 차끼리는 싼 순. */
 const MODEL_ORDER = [
-  "포터II", "봉고3", "봉고3 EV", "포터II Electric", "ST1", "PV5", "스타리아", "스타리아 Hybrid", "레이",
+  "포터II", "봉고3", "포터II 27MY", "봉고3 EV", "포터II Electric", "ST1", "PV5", "스타리아", "스타리아 Hybrid", "레이",
   "모닝", "타스만",
 ];
 
@@ -72,6 +73,8 @@ function badgeOf(v) {
 /* 해시태그 — 카드 아래 회색 글씨 */
 function tagsOf(v) {
   const t = [];
+  if (v.model === "포터II") t.push("#26년형");          // 재고가 많은 기존 모델
+  if (v.model === "포터II 27MY") t.push("#새 연식");
   if (v.tab === "special") t.push("#특장제작");
   if (isEV(v)) t.push("#무공해차", "#보조금");
   // 냉동과 냉장은 다른 차다 — 태그를 섞으면 검색 결과도 섞인다
