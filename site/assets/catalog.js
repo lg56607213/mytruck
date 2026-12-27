@@ -73,7 +73,7 @@ function badgeOf(v) {
 /* 해시태그 — 카드 아래 회색 글씨 */
 function tagsOf(v) {
   const t = [];
-  if (v.model === "포터II") t.push("#26년형");          // 재고가 많은 기존 모델
+  if (v.model === "포터II") t.push("#26년형");          // 현대차가 재고를 가진 기존 모델
   if (v.model === "포터II 27MY") t.push("#새 연식");
   if (v.tab === "special") t.push("#특장제작");
   if (isEV(v)) t.push("#무공해차", "#보조금");
