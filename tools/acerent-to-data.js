@@ -12,6 +12,9 @@
  *   TRUCK_DATA   제조사 > 구분 > 모델 > 세부사양 > 트림 = { price, opts: [{n, p}] }
  *   TRUCK_COLORS 제조사 > 구분 > 모델 = { ext: [{n, p}], int: [{n, p}] }
  *
+ * 27MY 포터는 에이스 가격표에 아직 없어 tools/porter-27my.json(현대차 공식 가격표)에서 합친다.
+ * 기존 포터와 섞이지 않게 별도 구분 '포터II 27MY' 로 들어간다.
+ *
  * 마이트럭에서 파는 차만 가져온다: 세금구분이 '화물'인 차 + PV5 · 레이 전 라인업.
  */
 const fs = require('fs');
@@ -65,15 +68,37 @@ for (const [key, raw] of Object.entries(colorKey)) {
   ((colors[mk] ||= {})[cat] ||= {})[model] = { ext: pick('외장'), int: pick('내장') };
 }
 
+/* 27MY 포터: 기존 포터 바로 다음 구분으로 끼워 넣고, 색상은 기존과 같은 3색을 쓴다 */
+const NEXT = JSON.parse(fs.readFileSync(path.join(__dirname, 'porter-27my.json'), 'utf8'));
+{
+  const mk = NEXT['제조사'], cat = NEXT['구분'], after = NEXT['다음 자리'];
+  if (data[mk][cat]) throw new Error(cat + ' 가 에이스 가격표에도 있습니다. 한쪽만 남겨 주세요.');
+  const cars = {};
+  for (const [model, line, trim, price, opts] of NEXT.T) {
+    ((cars[model] ||= {})[line] ||= {})[trim] = { price, opts: opts.map(([n, p]) => ({ n, p })) };
+    count++;
+  }
+  const insert = (obj, val) => Object.fromEntries(
+    Object.entries(obj).flatMap(([k, v]) => k === after ? [[k, v], [cat, val]] : [[k, v]]));
+  data[mk] = insert(data[mk], cars);
+  colors[mk] = insert(colors[mk], colors[mk][after]);
+}
+
+/* 화면에 보일 구분 이름 (없으면 원래 이름) */
+const LABELS = { '포터II': '포터II 기존 모델 (26년형)', '포터II 27MY': '포터II 27MY (새 연식)' };
+
 const head = `/* 화물차 리스 견적 - 차량 데이터
  * 원본: 에이스렌트 견적기 가격표 (acerent/src/data/quote-data.json) 자동 변환 — tools/acerent-to-data.js
  * 구조: 제조사 > 구분 > 모델 > 세부사양 > 트림 = { price: 차량가(원), opts: [{n:옵션명, p:옵션가}] }
  *       TRUCK_COLORS 제조사 > 구분 > 모델 = { ext: 외장 [{n, p}], int: 내장 [{n, p}] }
+ *       TRUCK_LABELS 구분 = 화면에 보일 이름
+ * 27MY 포터: tools/porter-27my.json (현대차 공식 가격표 ${NEXT['기준일']} 기준)
  */
 `;
 fs.writeFileSync(OUT, head
   + 'const TRUCK_DATA = ' + JSON.stringify(data, null, 1) + ';\n\n'
-  + 'const TRUCK_COLORS = ' + JSON.stringify(colors, null, 1) + ';\n');
+  + 'const TRUCK_COLORS = ' + JSON.stringify(colors, null, 1) + ';\n\n'
+  + 'const TRUCK_LABELS = ' + JSON.stringify(LABELS, null, 1) + ';\n');
 
 warn.forEach(w => console.warn('[주의] ' + w));
 console.log(`완료: 트림 ${count}개 → ${path.relative(ROOT, OUT)}`);

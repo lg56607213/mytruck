@@ -445,6 +445,7 @@
         <div class="frow" id="cat-wrap" style="display:none">
           <span class="flabel">차종 구분</span>
           <div class="sub-chips" id="cat-grp"></div>
+          <p class="contact-hint" id="porter-note" style="display:none;color:#374151;margin-top:8px"></p>
         </div>
 
         <div class="frow" id="model-wrap" style="display:none">
@@ -899,10 +900,14 @@ const won = n => Number(n || 0).toLocaleString("ko-KR");
 /* ================================================
    STEP 2 — 차량 선택 (제조사 → 구분 → 모델 → 세부사양 → 트림)
    ================================================ */
+/* 구분 이름은 화면용 이름(TRUCK_LABELS)으로 보여 주고, 원래 값은 data-v 에 둔다 */
+const catName = c => TRUCK_LABELS[c] || c;
+
 function makeChip(text, cls, onClick) {
   const d = document.createElement("div");
   d.className = cls;
-  d.textContent = text;
+  d.dataset.v = text;
+  d.textContent = catName(text);
   d.onclick = () => onClick(d);
   return d;
 }
@@ -923,6 +928,7 @@ function fill(grpId, wrapId, items, cls, onPick) {
 function hideFrom(level) {
   const wraps = ["cat-wrap", "model-wrap", "body-wrap", "trim-wrap", "opt-wrap"];
   wraps.slice(level).forEach(id => document.getElementById(id).style.display = "none");
+  if (level === 0) document.getElementById("porter-note").style.display = "none";
   document.getElementById("color-wrap").style.display = "none";
   state.extColor = state.intColor = null;
   document.getElementById("price-wrap").style.display = "none";
@@ -1003,7 +1009,16 @@ function readUsedInputs() {
   state.usedBudget = v("used-budget");
 }
 
+/* 포터는 기존 모델과 27MY 가 함께 팔려, 고른 쪽이 무엇이 다른지 바로 적어 준다 (차량가는 2WD 슈퍼캡 수동 기준) */
+const PORTER_NOTE = {
+  "포터II": "<b>기존 모델(26년형)</b>입니다. 재고가 많아 먼저 권해 드립니다. 카고 슈퍼캡 스마트 기준 차량가가 27MY보다 55만원 낮습니다. 원하시는 색상과 사양의 재고는 확인해 안내드립니다.",
+  "포터II 27MY": "<b>새 연식(27MY)</b>입니다. 카고 트림이 스마트 스페셜과 프리미엄 두 가지로 바뀌었고, 열선 뒷유리와 운전석 틸트 헤드레스트가 기본입니다. 월 납입금은 견적으로 안내드립니다."
+};
+
 function pickCat(cat) {
+  const note = document.getElementById("porter-note");
+  note.innerHTML = PORTER_NOTE[cat] || "";
+  note.style.display = PORTER_NOTE[cat] ? "block" : "none";
   state.cat = cat;
   state.model = state.body = state.trim = "";
   state.opts = [];
@@ -1374,7 +1389,7 @@ function carLabel() {
   if (state.byPrice) return "[가격 제안] 월 " + state.priceBand + " · " + kindLabel();
   if (state.isUsed) return state.usedModel ? "[중고] " + state.usedModel : "[중고] 차종 미입력";
   const parts = [];
-  [state.brand, state.cat, state.model, state.body, state.trim].forEach(v => {
+  [state.brand, catName(state.cat), state.model, state.body, state.trim].forEach(v => {
     if (v && !parts.includes(v)) parts.push(v);   // 구분과 모델명이 겹치는 경우 중복 제거
   });
   return parts.join(" ");
@@ -1508,7 +1523,7 @@ async function submitForm() {
     product_type:     state.product,
     usage_type:       usageLabel(),
     brand:            state.brand,
-    category:         state.cat,
+    category:         catName(state.cat),
     model:            state.model,
     body_type:        state.body,
     trim:             state.trim,
@@ -1626,7 +1641,7 @@ function showToast(msg) {
   const press = (grpId, text) => {
     if (!text) return false;
     const chip = Array.from(document.getElementById(grpId).children)
-      .find(c => c.textContent === text);
+      .find(c => c.dataset.v === text);
     if (!chip) return false;
     chip.click();      // 사용자가 직접 누른 것과 같은 경로를 탄다
     return true;
