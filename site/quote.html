@@ -602,10 +602,6 @@
         <div class="frow">
           <span class="flabel">상품 종류</span>
           <div class="card-grid" id="product-grp">
-            <div class="sel-card" id="card-installment" onclick="selCard(this,'product-grp','product')">
-              <div class="ct">할부</div>
-              <div class="cs">처음부터 내 명의<br>원금 + 이자 분할 납부</div>
-            </div>
             <div class="sel-card" onclick="selCard(this,'product-grp','product')">
               <div class="ct">운용리스</div>
               <div class="cs">차량 소유는 리스사<br>비용 전액 경비처리</div>
@@ -614,13 +610,17 @@
               <div class="ct">금융리스</div>
               <div class="cs">자산으로 등록<br>만기 시 소유권 이전</div>
             </div>
-            <div class="sel-card" id="card-rent" onclick="selCard(this,'product-grp','product')">
-              <div class="ct">렌트(구독형)</div>
-              <div class="cs">보험 · 자동차세 포함<br>월 구독료 하나로 이용</div>
+            <div class="sel-card" id="card-ins" onclick="selCard(this,'product-grp','product')">
+              <div class="ct">보험 포함 리스</div>
+              <div class="cs">월 납입금에 보험 포함 요청<br>가능 여부는 심사 후 안내</div>
+            </div>
+            <div class="sel-card" id="card-installment" onclick="selCard(this,'product-grp','product')">
+              <div class="ct">할부</div>
+              <div class="cs">처음부터 내 명의<br>원금 + 이자 분할 납부</div>
             </div>
           </div>
           <p class="contact-hint" id="used-product-note" style="display:none">
-            중고차는 <b>리스 상품으로만</b> 진행됩니다.
+            중고차는 <b>운용리스와 금융리스로만</b> 진행됩니다.
           </p>
         </div>
 
@@ -871,7 +871,7 @@ if (typeof emailjs !== "undefined") emailjs.init(EMAILJS_PUBLIC_KEY);
 const state = {
   productClass: "",    // 상품구분: 일반 캐피탈사 상품 / 저신용자 상품 / 구조변경 / 용도변경 상품
   custType: "",       // 개인 / 개인사업자 / 법인
-  product: "",         // 할부 / 운용리스 / 금융리스 / 렌트(구독형)
+  product: "",         // 운용리스 / 금융리스 / 보험 포함 리스 / 할부
   usage: "",           // 영업용(노란색 번호판) / 자가용(흰색 번호판)
   brand: "", cat: "", model: "", body: "", trim: "",
   opts: [],            // [{n, p}]  제조사 옵션
@@ -1303,7 +1303,7 @@ function checkStep(n) {
   if (n === 4) {
     if (!state.custType) return "고객 구분을 선택해 주세요";
     if (!state.product) return "상품 종류를 선택해 주세요";
-    if (state.isUsed && /할부|렌트/.test(state.product)) return "중고차는 리스로만 진행됩니다. 운용리스 또는 금융리스를 선택해 주세요";
+    if (state.isUsed && /할부|보험 포함/.test(state.product)) return "중고차는 운용리스와 금융리스로만 진행됩니다. 운용리스 또는 금융리스를 선택해 주세요";
     if (!state.usage) return "운영 방법을 선택해 주세요";
   }
   if (n === 5) {
@@ -1358,8 +1358,8 @@ function render(n) {
     if (!low && state.byPrice) setMode("car");
   }
   if (n === 4) {
-    // 중고차는 리스로만 진행한다 — 할부 · 렌트 카드를 감춘다
-    ["card-installment", "card-rent"].forEach(id => {
+    // 중고차는 운용리스 · 금융리스로만 진행한다 — 할부 · 보험 포함 리스 카드를 감춘다
+    ["card-installment", "card-ins"].forEach(id => {
       const card = document.getElementById(id);
       card.style.display = state.isUsed ? "none" : "block";
       if (state.isUsed && card.classList.contains("sel")) {
