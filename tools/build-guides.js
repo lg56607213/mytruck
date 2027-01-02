@@ -137,7 +137,7 @@ function article(g, all) {
   const ld = {
     '@context': 'https://schema.org',
     '@graph': [
-      { '@type': 'Article', headline: g.title, description: g.desc, datePublished: g.date || DATE, dateModified: g.date || DATE, inLanguage: 'ko-KR', mainEntityOfPage: SITE + g.url, author: ORG, publisher: ORG },
+      { '@type': 'Article', headline: g.title, description: g.desc, datePublished: DATE, dateModified: DATE, inLanguage: 'ko-KR', mainEntityOfPage: SITE + g.url, author: ORG, publisher: ORG },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: '홈', item: SITE + '/' },
         { '@type': 'ListItem', position: 2, name: '안내 글', item: SITE + '/guide' },
@@ -150,7 +150,7 @@ function article(g, all) {
   <article class="wrap g-art">
     <p class="g-crumb"><a href="/guide">안내 글</a></p>
     <h1>${inline(g.title)}</h1>
-    <p class="g-date"><time datetime="${g.date || DATE}">${(g.date || DATE).replace(/-/g, '. ')}</time> 작성</p>
+    <p class="g-date"><time datetime="${DATE}">${DATE.replace(/-/g, '. ')}</time> 작성</p>
 ${g.blocks.map(block).join('\n')}
     <p class="g-note">${inline(g.note)}</p>
     <div class="g-cta">
