@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/ask.css">
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
 <script type="application/ld+json">
 {
@@ -67,36 +68,34 @@
   </div>
 </header>
 
-<!-- ===== 안내 팝업 : 구조변경 상품 + 저신용자 상품 (홈에 들어오면 뜬다) ===== -->
-<div class="mt-pop" id="mtPop" role="dialog" aria-modal="true" aria-label="신규 상품 안내" hidden>
-  <div class="mt-pop-box">
-    <button type="button" class="mt-pop-x" id="mtPopX" aria-label="닫기">&times;</button>
-    <p class="mt-pop-tag">Mytruck 신규 상품 안내</p>
-    <div class="duo-grid">
-      <a class="duo-card" href="porter.html">
-        <span class="duo-badge open">포터 · 봉고 즉시출고</span>
-        <h2>보증금 · 선납금 0원 <br><em><span data-pp-show hidden>포터 월 <span data-pp="super.none60"></span>원부터</span><span data-pp-hide>포터 즉시출고 상담</span></em></h2>
-        <span class="duo-link">가격 보기 &rarr;</span>
-      </a>
-      <a class="duo-card" href="quote.html?pc=struct">
-        <span class="duo-badge">구조변경 · 용도변경</span>
-        <h2>구조변경 비용 <br><em>리스료에 포함</em></h2>
-        <p>원상복구 없이 반납하는 상품 상담 가능</p>
-        <span class="duo-link">상담 · 견적 요청 &rarr;</span>
-      </a>
-      <a class="duo-card" href="credit.html">
-        <span class="duo-badge open">저신용자 상품 OPEN</span>
-        <h2>거절되셨어도 <br><em>상담 가능합니다</em></h2>
-        <p>연체 · 신용불량 · 개인회생 상담 가능</p>
-        <span class="duo-link">상담 · 견적 요청 &rarr;</span>
-      </a>
-    </div>
-    <div class="mt-pop-foot">
-      <button type="button" id="mtPopToday">오늘 하루 보지 않기</button>
-      <button type="button" id="mtPopClose">닫기</button>
-    </div>
-  </div>
-</div>
+<!-- ===== 첫 화면 : 손님의 고민에서 시작 (해결책은 적지 않고 상담으로 잇는다) ===== -->
+<section class="ask"><div class="wrap ask-in">
+<div><h1><span>파레트 3개를 싣고 싶은데</span><span>어떤 특장을 해야 할지</span><span>고민이시죠?</span></h1>
+<p class="ask-sub">특장 상담부터 리스, 할부까지 한 번에 해 드립니다.</p>
+<svg class="ask-pic" viewBox="0 0 620 196" role="img" aria-label="짐칸이 빈 트럭과 그 앞에 놓인 파레트 3개">
+<g fill="none" stroke="#0A1628" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M12 150V98l24-50q3-6 10-6h50v108z" fill="#fff"/><path d="M26 92l17-36q2-4 6-4h23v40z" fill="#DCE3EC"/><path d="M80 52v98M84 102h8M12 122h10"/>
+<path d="M104 104h200v30H104z" fill="#fff"/><path d="M171 104v30M238 104v30M96 142h208"/></g>
+<g fill="#0A1628"><circle cx="48" cy="158" r="22"/><circle cx="254" cy="158" r="22"/></g><g fill="#fff"><circle cx="48" cy="158" r="9"/><circle cx="254" cy="158" r="9"/></g>
+<path d="M0 181h620" stroke="#0A1628" stroke-width="3"/><g transform="translate(328 113)"><path d="M2 2h82v44H2z" fill="#E7D9AE" stroke="#0A1628" stroke-width="3"/><path d="M43 2v44M2 24h82" stroke="#0A1628" stroke-width="2"/><path d="M0 50h86M0 64h86" stroke="#0A1628" stroke-width="5"/><path d="M6 50v14M43 50v14M80 50v14" stroke="#0A1628" stroke-width="7"/></g><g transform="translate(426 113)"><path d="M2 2h82v44H2z" fill="#E7D9AE" stroke="#0A1628" stroke-width="3"/><path d="M43 2v44M2 24h82" stroke="#0A1628" stroke-width="2"/><path d="M0 50h86M0 64h86" stroke="#0A1628" stroke-width="5"/><path d="M6 50v14M43 50v14M80 50v14" stroke="#0A1628" stroke-width="7"/></g><g transform="translate(524 113)"><path d="M2 2h82v44H2z" fill="#E7D9AE" stroke="#0A1628" stroke-width="3"/><path d="M43 2v44M2 24h82" stroke="#0A1628" stroke-width="2"/><path d="M0 50h86M0 64h86" stroke="#0A1628" stroke-width="5"/><path d="M6 50v14M43 50v14M80 50v14" stroke="#0A1628" stroke-width="7"/></g></svg></div>
+<form class="af" id="af" novalidate><h2>상담 신청</h2>
+<label class="f" for="a-q">어떤 점이 고민이세요?</label><textarea id="a-q" maxlength="500" placeholder="예: 파레트 3개를 싣고 싶어요"></textarea>
+<div class="two"><div><label class="f" for="a-n">이름</label><input type="text" id="a-n" autocomplete="name">
+</div><div><label class="f" for="a-p">연락처</label><input type="tel" id="a-p" inputmode="numeric" oninput="fmtPhone(this)" autocomplete="tel" placeholder="010-0000-0000"></div></div>
+<label class="ag"><input type="checkbox" id="a-g"><span>상담을 위해 이름, 연락처, 상담 내용을 수집하는 것에 동의합니다.</span></label>
+<button type="submit">상담 신청</button>
+<p class="af-tel">전화가 편하시면 <a href="tel:0269250517">02-6925-0517</a></p></form>
+</div></section>
+<section class="ql"><div class="wrap"><h2>다른 고민이신가요?</h2><ul>
+      <li><button type="button">원상복구를 무조건 해야 한다고 하나요?</button></li>
+      <li><button type="button">주행거리를 무제한으로 두고 싶으신가요?</button></li>
+      <li><button type="button">특장 비용이 한 번에 나가서 부담이신가요?</button></li>
+      <li><button type="button">다른 곳에서 심사가 거절되셨나요?</button></li>
+      <li><button type="button">보험료 할증이 많이 붙으셨나요?</button></li>
+      <li><button type="button">지게차 없이 혼자 내려야 하시나요?</button></li>
+      <li><button type="button">냉동 짐과 일반 짐을 같이 싣고 싶으신가요?</button></li>
+      <li><button type="button">탑차로 지하주차장에 들어가야 하시나요?</button></li>
+    </ul></div></section>
 
 <!-- ===== 즉시출고 배너 : 포터 · 봉고 (금액과 유효기간은 assets/porter-price.js) ===== -->
 <section id="nowBanner" class="nb">
@@ -151,54 +150,6 @@
     .nb-price b { font-size: 21px; }
   }
 </style>
-
-<!-- ===== 히어로 + 빠른 견적 ===== -->
-<section class="hx">
-  <div class="wrap hx-in">
-    <div>
-      <h1>화물차 리스 · 할부,<br>특장까지 <em>한 창구에서</em></h1>
-      <p class="hx-sub">포터 · 봉고부터 탑차 · 냉동탑까지. 장착비 리스 포함과 원상복구 없는 반납 조건을 계약 전에 맞춰 드립니다.</p>
-      <div class="hx-cta">
-        <a class="p" href="#picker">차량 보러 가기</a>
-        <a class="s" href="tel:0269250517">전화 상담 02-6925-0517</a>
-        <a class="s" href="porter.html">포터 보증금 · 선납금 0원 상담 →</a>
-      </div>
-    </div>
-
-    <form class="qf" id="qf" onsubmit="return false">
-      <div class="qf-h"><b>빠른 견적</b><span>필요한 것만 고르세요</span></div>
-      <div class="seg three" role="group" aria-label="상품 구분" id="qfPc">
-        <button type="button" data-v="general" aria-pressed="true">일반 상품</button>
-        <button type="button" data-v="low" aria-pressed="false">저신용자</button>
-        <button type="button" data-v="struct" aria-pressed="false">구조변경</button>
-      </div>
-      <div class="qf-row">
-        <div><label for="qfProd">상품 종류</label>
-          <select id="qfProd">
-            <option value="운용리스">운용리스</option>
-            <option value="금융리스">금융리스</option>
-            <option value="보험 포함 리스">보험 포함 리스</option>
-            <option value="할부">할부</option>
-            <option value="">아직 모름</option>
-          </select>
-        </div>
-        <div><label for="qfTerm">계약 기간</label>
-          <select id="qfTerm">
-            <option value="">미정</option>
-            <option>24개월</option>
-            <option>36개월</option>
-            <option selected>48개월</option>
-            <option>60개월</option>
-          </select>
-        </div>
-      </div>
-      <div><label for="qfModel">차종</label><select id="qfModel"></select></div>
-      <div class="qf-car empty" id="qfCar" aria-live="polite">차종을 고르면 사진과 시작 가격이 나옵니다.</div>
-      <button type="button" class="qf-go" id="qfGo">이 조건으로 견적 요청</button>
-      <p class="qf-note">다음 화면에서 트림 · 외주옵션 · 선납금을 마저 고릅니다.</p>
-    </form>
-  </div>
-</section>
 
 <!-- ===== 신뢰 지표 ===== -->
 <section class="proof" aria-label="Mytruck 한눈에">
@@ -500,32 +451,6 @@
 <script src="assets/porter-price.js"></script>
 <script src="assets/site.js"></script>
 <script>
-/* ================================================
-   안내 팝업 — 홈에 들어오면 띄운다.
-   '오늘 하루 보지 않기'를 누르면 그날은 다시 뜨지 않는다.
-   ================================================ */
-(function () {
-  var pop = document.getElementById('mtPop');
-  if (!pop) return;
-  // 휴대폰에서는 팝업이 첫 화면을 다 가려 바로 나가게 만든다. 같은 내용이 아래 배너에 있으므로 띄우지 않는다.
-  if (window.matchMedia('(max-width: 860px)').matches) return;
-  var KEY = 'mtPopHide', today = new Date().toDateString();
-  try { if (localStorage.getItem(KEY) === today) return; } catch (e) {}
-
-  function close() { pop.hidden = true; document.removeEventListener('keydown', onKey); }
-  function onKey(e) { if (e.key === 'Escape') close(); }
-
-  pop.hidden = false;
-  document.getElementById('mtPopX').addEventListener('click', close);
-  document.getElementById('mtPopClose').addEventListener('click', close);
-  document.getElementById('mtPopToday').addEventListener('click', function () {
-    try { localStorage.setItem(KEY, today); } catch (e) {}
-    close();
-  });
-  pop.addEventListener('click', function (e) { if (e.target === pop) close(); });   // 바깥 어두운 곳을 눌러도 닫힌다
-  document.addEventListener('keydown', onKey);
-})();
-
 /* 사진: photo.png → photo.jpg → 트럭 실루엣 */
 var MT_PH = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 70" fill="none" stroke="#0A1628" stroke-width="3">' +
@@ -549,45 +474,50 @@ var ALL_CARS = buildCatalog();
 })();
 
 /* ================================================
-   빠른 견적 — 고른 값을 quote.html 로 넘긴다
+   첫 화면 상담 신청 — 다른 고민을 누르면 신청 칸에 적힌다
    ================================================ */
 (function () {
-  var pc = 'general';
-  var segs = document.querySelectorAll('#qfPc button');
-  segs.forEach(function (b) {
+  var form = document.getElementById('af');
+  var $ = function (id) { return document.getElementById(id); };
+
+  document.querySelectorAll('.ql button').forEach(function (b) {
     b.addEventListener('click', function () {
-      pc = b.dataset.v;
-      segs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      $('a-q').value = b.textContent.trim();
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      form.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' });
+      $('a-n').focus({ preventScroll: true });
     });
   });
 
-  var elM = document.getElementById('qfModel'), elCar = document.getElementById('qfCar');
-  var groups = {};
-  ALL_CARS.forEach(function (v, i) { (groups[v.brand + ' ' + v.model] ||= []).push(i); });
-  elM.innerHTML = '<option value="">차종 선택</option>' + Object.keys(groups).map(function (g) {
-    var m = ALL_CARS[groups[g][0]];
-    return '<optgroup label="' + m.brand + ' ' + (TRUCK_LABELS[m.model] || m.model) + '">' + groups[g].map(function (i) {
-      return '<option value="' + i + '">' + ALL_CARS[i].name + '</option>';
-    }).join('') + '</optgroup>';
-  }).join('');
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var ask = $('a-q').value.trim(), name = $('a-n').value.trim(), phone = $('a-p').value.trim();
+    if (!name)  { showToast('이름을 입력해 주세요.'); $('a-n').focus(); return; }
+    if (phone.replace(/\D/g, '').length < 10) { showToast('연락처를 정확히 입력해 주세요.'); $('a-p').focus(); return; }
+    if (!$('a-g').checked) { showToast('개인정보 수집에 동의해 주세요.'); return; }
 
-  elM.addEventListener('change', function () {
-    var v = ALL_CARS[elM.value];
-    if (!v) { elCar.className = 'qf-car empty'; elCar.textContent = '차종을 고르면 사진과 시작 가격이 나옵니다.'; return; }
-    elCar.className = 'qf-car';
-    elCar.innerHTML = '<img src="' + v.imgs[0] + '" data-next="' + v.imgs[1] + '" alt="" onerror="carImgFail(this)">' +
-      '<div><div class="nm">' + v.brand + ' ' + v.name + '</div>' +
-      '<div class="pr">차량가 <b>' + manwon(v.price) + '원</b>부터 · 트림 ' + v.trimCount + '개</div></div>';
-  });
+    var detail =
+      '── 첫 화면 상담신청 ──\n' +
+      '이름       : ' + name + '\n' +
+      '연락처     : ' + phone + '\n' +
+      '고민       : ' + (ask || '적지 않음') + '\n' +
+      '유입경로   : ' + mtSourceLabel() + '\n' +
+      '신청위치   : 홈 첫 화면';
 
-  document.getElementById('qfGo').addEventListener('click', function () {
-    var v = ALL_CARS[elM.value];
-    var url = v ? quoteUrl(v) : 'quote.html?';
-    var q = new URLSearchParams(url.split('?')[1] || '');
-    q.set('pc', pc);
-    var prod = document.getElementById('qfProd').value; if (prod) q.set('prod', prod);
-    var term = document.getElementById('qfTerm').value; if (term) q.set('term', term);
-    location.href = 'quote.html?' + q.toString();
+    $('loading').classList.add('show');
+    try {
+      mtSaveLead({ form: 'quick', name: name, phone: phone, category: '첫 화면 상담', memo: ask });
+      await mtSendMail({ customer_name: name, customer_email: '-', customer_phone: phone,
+        car_full: '첫 화면 상담신청', lead_source: mtSourceLabel(),
+        quote_detail: detail, message: detail, contact: phone });
+      form.reset();
+      mtConversion(0);
+      showToast('접수되었습니다. 확인 후 연락드리겠습니다.', true);
+    } catch (err) {
+      showToast('전송에 실패했습니다. 02-6925-0517 으로 연락 주세요.');
+    } finally {
+      $('loading').classList.remove('show');
+    }
   });
 })();
 
