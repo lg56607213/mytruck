@@ -1,0 +1,67 @@
+/* 짐에 맞는 차 찾기 (/fit) */
+.ft-hero { background: #0A1628; color: #fff; padding: 52px 0 48px; }
+.ft-hero h1 { font-size: 38px; font-weight: 800; letter-spacing: -.03em; line-height: 1.32; word-break: keep-all; max-width: 20em; }
+.ft-hero .lead { margin-top: 14px; font-size: 18px; line-height: 1.7; color: #D5DBE6; word-break: keep-all; max-width: 36em; }
+.ft-two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 34px; }
+.ft-two figcaption { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px; font-size: 16px; }
+.ft-two .bad { color: #FF9C8F; font-weight: 700; }
+.ft-two .good { color: #E3C677; font-weight: 700; }
+.ft-scale { margin-top: 18px; font-size: 14.5px; line-height: 1.7; color: #B4BECE; word-break: keep-all; }
+.dgm { display: block; width: 100%; height: auto; }
+.ft-sec { padding: 64px 0; }
+.ft-sec.tint { background: #F4F6F9; }
+.ft-sec h2 { font-size: 28px; font-weight: 800; color: #0A1628; letter-spacing: -.02em; line-height: 1.38; word-break: keep-all; }
+.ft-tool { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 26px; align-items: start; }
+.ft-q fieldset { border: 0; padding: 0; }
+.ft-q fieldset + fieldset { margin-top: 24px; }
+.ft-q legend { font-size: 16px; font-weight: 700; color: #0A1628; margin-bottom: 10px; }
+.ft-q button { min-height: 48px; padding: 10px 15px; margin: 0 8px 8px 0; border: 1px solid #9AA4B2; border-radius: 9px; background: #fff; font: inherit; font-size: 16px; color: #1F2937; cursor: pointer; }
+.ft-q button:hover { border-color: #0A1628; }
+.ft-q button[aria-pressed=true] { background: #0A1628; border-color: #0A1628; color: #fff; font-weight: 700; }
+.ft-a { background: #0A1628; color: #fff; border-radius: 14px; padding: 26px 24px; }
+.ft-a h3 { margin-top: 20px; font-size: 23px; font-weight: 800; line-height: 1.4; word-break: keep-all; }
+.ft-a p { margin-top: 8px; font-size: 16px; line-height: 1.7; color: #D5DBE6; word-break: keep-all; }
+.ft-a dl { margin-top: 16px; border-top: 1px solid rgba(255,255,255,.22); }
+.ft-a dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.22); font-size: 16px; }
+.ft-a dt { color: #B4BECE; }
+.ft-a dd { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.ft-btn { display: block; margin-top: 20px; padding: 16px; border-radius: 10px; background: #C9A84C; color: #0A1628; font-size: 17px; font-weight: 800; text-align: center; }
+.ft-btn:hover { background: #D9BC66; }
+.ft-scroll { overflow-x: auto; margin-top: 24px; }
+.ft-t { width: 100%; min-width: 620px; border-collapse: collapse; background: #fff; font-size: 16px; }
+.ft-t th, .ft-t td { padding: 15px 14px; border: 1px solid #DDE2EA; text-align: left; line-height: 1.55; color: #374151; word-break: keep-all; }
+.ft-t thead th { background: #0A1628; color: #fff; }
+.ft-t tbody th { color: #0A1628; font-weight: 800; }
+.ft-p { margin-top: 18px; font-size: 16px; line-height: 1.8; color: #374151; word-break: keep-all; max-width: 46em; }
+.ft-faq { margin-top: 20px; border-top: 2px solid #0A1628; }
+.ft-faq details { border-bottom: 1px solid #DDE2EA; }
+.ft-faq summary { cursor: pointer; padding: 19px 0; font-size: 18px; font-weight: 700; color: #0A1628; word-break: keep-all; }
+.ft-faq p { padding: 0 0 22px; font-size: 16px; line-height: 1.8; color: #374151; word-break: keep-all; max-width: 46em; }
+.ft-sec.dark { background: #0A1628; }
+.ft-sec.dark h2 { color: #fff; }
+.ft-ask { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.ft-ask p { margin-top: 14px; font-size: 17px; line-height: 1.75; color: #D5DBE6; word-break: keep-all; }
+.ft-ask .tel { color: #E3C677; font-weight: 800; font-size: 20px; }
+.ft-ask form { background: #fff; border-radius: 14px; padding: 24px 22px; position: relative; }
+.ft-ask label { display: block; margin: 14px 0 6px; font-size: 14.5px; font-weight: 700; color: #374151; }
+.ft-ask label:first-child { margin-top: 0; }
+.ft-ask input[type=text], .ft-ask input[type=tel], .ft-ask textarea { width: 100%; min-height: 50px; padding: 12px; border: 1px solid #9AA4B2; border-radius: 9px; font: inherit; font-size: 16px; color: #111827; background: #fff; }
+.ft-ask :focus-visible, .ft-q button:focus-visible { outline: 2px solid #8A6116; outline-offset: 2px; }
+.ft-ask .ag { display: flex; gap: 9px; align-items: flex-start; font-size: 13.5px; font-weight: 400; line-height: 1.55; word-break: keep-all; }
+.ft-ask .ag input { width: 20px; height: 20px; flex: none; }
+.ft-ask button { width: 100%; min-height: 54px; margin-top: 16px; border: 0; border-radius: 10px; background: #C9A84C; color: #0A1628; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.ft-ask button:hover { background: #D9BC66; }
+.ft-src { padding: 28px 0; background: #F4F6F9; }
+.ft-src p { font-size: 14px; line-height: 1.75; color: #4B5563; word-break: keep-all; }
+[id] { scroll-margin-top: 78px; }
+@media (max-width: 860px) {
+  .ft-hero { padding: 30px 0 32px; }
+  .ft-hero h1 { font-size: 27px; }
+  .ft-hero .lead { font-size: 16.5px; }
+  .ft-two, .ft-tool, .ft-ask { grid-template-columns: 1fr; gap: 24px; }
+  .ft-two { margin-top: 24px; }
+  .ft-sec { padding: 44px 0; }
+  .ft-sec h2 { font-size: 23px; }
+  .ft-q fieldset + fieldset { margin-top: 16px; }
+  .ft-a { padding: 22px 18px; }
+}

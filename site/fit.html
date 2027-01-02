@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>파레트 3장 싣는 1톤급 화물차, 짐에 맞는 특장 찾기 | Mytruck</title>
+<meta name="naver-site-verification" content="ba15a35a7137718109d8a6f28fefdc6672f54ff2">
+<meta name="description" content="파레트 2장 말고 3장을 싣고 싶다면 어떤 차에 어떤 특장을 해야 할까요? 파레트 크기, 장수, 무게를 고르면 실리는 차와 남는 길이를 바로 보여 드립니다.">
+<link rel="canonical" href="https://mytruck.kr/fit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mytruck">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="파레트 3장, 어떤 차에 실어야 할까요?">
+<meta property="og:description" content="파레트 크기, 장수, 무게를 고르면 실리는 차와 남는 길이를 보여 드립니다.">
+<meta property="og:url" content="https://mytruck.kr/fit">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/fit.css">
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap hd">
+    <a class="logo" href="index.html"><b>My<i>truck</i></b><span>화물차 금융 · 특장 원스톱</span></a>
+    <button class="burger" type="button" aria-label="메뉴" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="gnb">
+      <a href="about.html">회사소개</a>
+      <a href="products.html">상품안내</a>
+      <a class="on" href="special.html">특장 · 구조변경</a>
+      <a href="guide.html">안내 글</a>
+      <a href="board.html">게시판</a>
+      <a href="contact.html">문의하기</a>
+      <a class="hd-cta" href="quote.html">견적요청하기</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<section class="ft-hero"><div class="wrap">
+  <h1>파레트 2장 말고 3장 싣고 싶은데, 어떤 특장을 해야 할지 고민이시죠?</h1>
+  <p class="lead">특장보다 차를 먼저 보셔야 합니다. 같은 1톤급이라도 적재함 길이에 따라 3장이 실리는 차가 따로 있습니다.</p>
+  <div class="ft-two">
+    <figure><div id="dg-no"></div><figcaption><b>포터2 일반캡 카고</b> <span class="bad">190mm가 모자라 2장까지</span></figcaption></figure>
+    <figure><div id="dg-yes"></div><figcaption><b>봉고3 1.2톤 표준캡 윙바디</b><span class="good">3장을 싣고 110mm가 남음</span></figcaption></figure>
+  </div>
+  <p class="ft-scale">표준 파레트(1,100 x 1,100mm) 3장에 필요한 길이는 3,300mm입니다. 그림은 적재함 안쪽 길이를 같은 비율로 그렸습니다.</p>
+</div></section>
+
+<section class="ft-sec" id="tool"><div class="wrap">
+  <h2>내 짐이 실리는 차 찾기</h2>
+  <div class="ft-tool">
+    <div class="ft-q">
+      <fieldset data-k="size"><legend>파레트 크기</legend>
+        <button type="button" data-v="1100">1,100 x 1,100</button><button type="button" data-v="1000">1,200 x 1,000</button>
+      </fieldset>
+      <fieldset data-k="n"><legend>몇 장</legend>
+        <button type="button" data-v="2">2장</button><button type="button" data-v="3">3장</button><button type="button" data-v="4">4장</button>
+      </fieldset>
+      <fieldset data-k="kg"><legend>한 장 무게 (파레트 포함)</legend>
+        <button type="button" data-v="250">250kg</button><button type="button" data-v="300">300kg</button><button type="button" data-v="350">350kg</button><button type="button" data-v="500">500kg</button><button type="button" data-v="800">800kg</button>
+      </fieldset>
+      <fieldset data-k="body"><legend>짐칸</legend>
+        <button type="button" data-v="open">지붕 없어도 됨</button><button type="button" data-v="box">탑 (뒤로 싣기)</button><button type="button" data-v="wing">윙바디 (옆으로 싣기)</button><button type="button" data-v="cold">냉동탑</button>
+      </fieldset>
+    </div>
+    <div class="ft-a" aria-live="polite">
+      <div id="dg"></div>
+      <h3 id="r-name"></h3>
+      <p id="r-why"></p>
+      <dl id="r-num"></dl>
+      <a class="ft-btn" href="#ask" id="r-go">이 짐으로 월 납입금 물어보기</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="ft-sec tint"><div class="wrap">
+  <h2>표준 파레트 3장이 실리는 1톤급 세 가지</h2>
+  <div class="ft-scroll"><table class="ft-t">
+    <thead><tr><th scope="col">차</th><th scope="col">적재함 길이</th><th scope="col">3장 싣고 남는 길이</th><th scope="col">한 장 최대 무게</th><th scope="col">차량가</th></tr></thead>
+    <tbody id="t3"></tbody>
+  </table></div>
+  <p class="ft-p">세 가지 모두 봉고3 1.2톤의 <b>표준캡</b>입니다. 같은 1.2톤이라도 킹캡은 적재함이 200mm 넘게 짧아 표준 파레트 3장이 실리지 않습니다. 계약서에서 캡 종류를 꼭 확인하세요.</p>
+</div></section>
+
+<section class="ft-sec"><div class="wrap">
+  <h2>이런 고민도 많으시죠?</h2>
+  <div class="ft-faq">
+    <details open><summary>파레트 3장도 싣고 리프트도 달고 싶어요</summary><p>제조사가 만들어 파는 1톤급 파워게이트는 적재함이 가장 긴 것이 3,190mm라 표준 파레트 2장까지입니다. 3장과 리프트가 모두 필요하시면 표준캡에 리프트를 따로 장착하는 길을 봐야 합니다. 리프트 무게만큼 실을 수 있는 짐이 줄어드니 짐 무게부터 알려 주세요.</p></details>
+    <details><summary>냉동 짐인데 3장이 들어가나요?</summary><p>1톤급에서 가장 긴 봉고3 1.2톤 표준캡 냉동탑차가 안쪽 3,260mm입니다. 단열벽 때문에 1,100mm 파레트 3장에는 40mm가 모자랍니다. 1,200 x 1,000mm 파레트는 돌려 실으면 3장이 들어갑니다.</p></details>
+    <details><summary>지하주차장에 들어가야 해요</summary><p>오래된 아파트 지하주차장은 높이 2.3m가 많습니다. 봉고3 내장탑차는 로우가 2,000mm, 스탠다드가 2,420mm, 하이가 2,650mm라 로우를 고르셔야 합니다. 대신 짐칸 안쪽 높이가 1,160mm로 낮아집니다. 들어가실 주차장의 제한 높이를 먼저 확인하세요.</p></details>
+    <details><summary>한 장이 400kg가 넘어요</summary><p>길이가 맞아도 1톤급에는 실을 수 없습니다. 적재함 길이 4,340mm인 2.5톤급부터 보셔야 합니다. 1톤급에 억지로 실으면 과적이 됩니다.</p></details>
+    <details><summary>냉동탑과 냉장탑 중에 무엇을 골라야 하나요?</summary><p>봉고3 기준으로 냉동탑은 영하 25도, 냉장탑은 영하 5도까지가 제조사 안내입니다. 냉동식품이면 냉동탑, 채소나 음료처럼 얼면 안 되는 짐이면 냉장탑부터 봅니다.</p></details>
+    <details><summary>특장을 달면 만기 때 떼어 내야 하나요?</summary><p>장착물을 떼지 않고 그대로 반납하는 조건으로 진행할 수 있습니다. 모든 금융사가 받아 주는 조건은 아니어서 계약 전에 확인해 드립니다. 장착비도 월 납입금에 함께 넣을 수 있는지 같이 알아봅니다.</p></details>
+  </div>
+</div></section>
+
+<section class="ft-sec dark" id="ask"><div class="wrap ft-ask">
+  <div>
+    <h2>짐만 알려 주세요. 차와 특장은 저희가 맞춰 드립니다.</h2>
+    <p>무엇을 몇 개, 어디에서 내리는지만 적어 주시면 됩니다. 맞는 차, 필요한 특장, 월 납입금을 함께 알려 드립니다.</p>
+    <p><a class="tel" href="tel:02-6925-0517">전화 02-6925-0517</a></p>
+  </div>
+  <form id="ftForm" novalidate>
+    <label for="ft-load">싣는 짐</label>
+    <textarea id="ft-load" rows="3"></textarea>
+    <label for="ft-name">이름</label>
+    <input type="text" id="ft-name" autocomplete="name">
+    <label for="ft-phone">연락처</label>
+    <input type="tel" id="ft-phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel" oninput="fmtPhone(this)">
+    <input type="text" id="mt-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+    <label class="ag"><input type="checkbox" id="ft-agree"><span>상담을 위해 이름, 연락처, 짐 내용을 수집하고, 조건 확인에 필요한 제휴 금융사와 특장업체에 전달하는 것에 동의합니다.</span></label>
+    <button type="submit">맞는 차 물어보기</button>
+  </form>
+</div></section>
+
+<section class="ft-src"><div class="wrap">
+  <p>적재함 길이와 최대적재량은 기아 봉고3, 현대 포터2와 마이티의 제조사 제원 기준이며 연식에 따라 달라질 수 있습니다. 차량가는 선택 품목을 뺀 가격표 금액이고 월 납입금은 심사 뒤 정해집니다. 짐이 파레트 밖으로 나오면 남는 길이가 줄어듭니다. 계약 전에 실제 차에서 길이를 다시 확인해 드립니다.</p>
+</div></section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <div class="ft-logo"><b>My<i>truck</i></b><p>화물차 금융 · 특장 원스톱</p></div>
+      <nav class="ft-nav">
+        <a href="about.html">회사소개</a>
+        <a href="products.html">상품안내</a>
+        <a href="special.html">특장 · 구조변경</a>
+        <a href="guide.html">안내 글</a>
+        <a href="board.html">게시판</a>
+        <a href="contact.html">문의하기</a>
+        <a href="quote.html">견적요청하기</a>
+      </nav>
+    </div>
+    <div class="ft-info">
+      <span class="cname">(주)제이디엔드</span><span class="sep">|</span>대표자 박동천<span class="sep br">|</span>사업자등록번호 766-86-02631<br>
+      서울특별시 영등포구 여의대방로 379, 605호<span class="sep br">|</span>대표전화 02-6925-0517<span class="sep">|</span>이메일 jdgp@jdgp.co.kr
+      <div class="ft-copy">&copy; 2026 Mytruck. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+<div class="loading" id="loading"><div class="spinner"></div><p>접수 중입니다</p></div>
+<div class="toast" id="toast"></div>
+<script src="truck-data.js"></script>
+<script src="assets/site.js"></script>
+<script src="assets/fit.js"></script>
+<!-- 네이버 프리미엄 로그분석 (공통) -->
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if (!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "s_2ae8a1ab6bae";
+if (!_nasa) var _nasa = {};
+if (window.wcs) {
+  wcs.inflow("mytruck.kr");
+  wcs_do();
+}
+</script>
+</body>
+</html>
